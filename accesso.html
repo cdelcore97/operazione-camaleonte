@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accesso agenti · Operazione Camaleonte</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <main class="contenitore">
+    <div class="barra">
+      <span class="live">Terminale sicuro</span>
+      <span>Identificazione richiesta</span>
+      <span id="orologio">--:--:--</span>
+    </div>
+
+    <div class="timbro">RISERVATO</div>
+    <p class="agenzia">AGENZIA · SERVIZIO SEGRETO</p>
+    <h1 class="piccolo">Accesso agenti<span class="cursore">&nbsp;</span></h1>
+    <p class="sottotitolo">Inserisci le tue credenziali per entrare nel tuo fascicolo personale.</p>
+
+    <form class="modulo riquadro" id="modulo" autocomplete="off">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit" class="bottone">Entra</button>
+      <p class="esito" id="esito" role="status"></p>
+    </form>
+
+    <a class="link-indietro" href="index.html">&lt; Torna al conto alla rovescia</a>
+  </main>
+
+  <footer>Ogni tentativo di accesso viene registrato dal Quartier Generale</footer>
+
+<script src="utenti.js"></script>
+<script src="cripto.js"></script>
+<script>
+  function orologio() {
+    document.getElementById("orologio").textContent =
+      new Date().toLocaleTimeString("it-IT", { hour12: false });
+  }
+  orologio();
+  setInterval(orologio, 1000);
+
+  var modulo = document.getElementById("modulo");
+  var esito = document.getElementById("esito");
+  var pulsante = modulo.querySelector("button");
+
+  function negato(testo) {
+    esito.className = "esito no";
+    esito.textContent = testo;
+    modulo.classList.remove("errore");
+    void modulo.offsetWidth; // fa ripartire l'animazione
+    modulo.classList.add("errore");
+  }
+
+  if (!CRIPTO.disponibile()) {
+    negato("SERVE UNA CONNESSIONE HTTPS");
+  }
+
+  modulo.addEventListener("submit", async function (evento) {
+    evento.preventDefault();
+
+    if (typeof UTENTI === "undefined") { negato("ERRORE NEL FILE utenti.js"); return; }
+    if (!CRIPTO.disponibile()) { negato("SERVE UNA CONNESSIONE HTTPS"); return; }
+
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    pulsante.disabled = true;
+    esito.className = "esito";
+    esito.textContent = "VERIFICA IN CORSO...";
+
+    var agente = await CRIPTO.accedi(UTENTI, user, pass);
+    pulsante.disabled = false;
+
+    if (agente) {
+      esito.className = "esito ok";
+      esito.textContent = "ACCESSO CONSENTITO";
+      try { sessionStorage.setItem("agente", JSON.stringify(agente)); } catch (e) {}
+      setTimeout(function () { window.location.href = "agente.html"; }, 900);
+    } else {
+      negato("ACCESSO NEGATO");
+      document.getElementById("password").value = "";
+    }
+  });
+</script>
+</body>
+</html>

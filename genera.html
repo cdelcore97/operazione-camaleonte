@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Generatore utenze · Operazione Camaleonte</title>
+<link rel="stylesheet" href="stile.css">
+<style>
+  .modulo textarea {
+    display: block;
+    width: 100%;
+    min-height: 9rem;
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--verde);
+    background: #000;
+    border: 1px solid var(--verde-scuro);
+    padding: 0.7rem 0.8rem;
+    margin-bottom: 1.4rem;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .modulo textarea:focus { outline: none; border-color: var(--verde); }
+  .risultato {
+    min-height: 7rem;
+    font-size: 0.75rem;
+    word-break: break-all;
+    white-space: pre-wrap;
+  }
+  .modulo { max-width: 560px; }
+  .nota {
+    font-size: 0.8rem;
+    color: var(--grigio);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.03em;
+  }
+</style>
+</head>
+<body>
+  <main class="contenitore">
+    <div class="barra">
+      <span class="live">Strumento riservato</span>
+      <span>Solo per il Quartier Generale</span>
+    </div>
+
+    <h1 class="piccolo">Generatore utenze</h1>
+    <p class="sottotitolo">Crea il blocco cifrato da incollare nel file utenti.js.</p>
+
+    <form class="modulo riquadro" id="modulo" autocomplete="off">
+      <label for="username">Username</label>
+      <input type="text" id="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+
+      <label for="password">Password</label>
+      <input type="text" id="password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+
+      <label for="nome">Nome da mostrare</label>
+      <input type="text" id="nome" placeholder="es. Agente Colomba" required>
+
+      <label for="messaggio">Messaggio personale</label>
+      <textarea id="messaggio" required></textarea>
+
+      <button type="submit" class="bottone">Genera blocco</button>
+      <p class="esito" id="esito" role="status"></p>
+    </form>
+
+    <div class="modulo riquadro" style="margin-top: 2rem;">
+      <label>Blocco da incollare in utenti.js</label>
+      <p class="nota">Copialo e incollalo in utenti.js, subito prima della riga <strong>];</strong></p>
+      <div class="risultato" id="risultato">—</div>
+      <button type="button" class="bottone secondario" id="copia" style="margin-top: 1.2rem; width: 100%;">Copia</button>
+    </div>
+
+    <a class="link-indietro" href="index.html">&lt; Torna al sito</a>
+  </main>
+
+<script src="cripto.js"></script>
+<script>
+  var esito = document.getElementById("esito");
+  var risultato = document.getElementById("risultato");
+
+  if (!CRIPTO.disponibile()) {
+    esito.className = "esito no";
+    esito.textContent = "Apri questa pagina da un indirizzo https://";
+  }
+
+  function testoJs(s) {
+    return JSON.stringify(s);
+  }
+
+  document.getElementById("modulo").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (!CRIPTO.disponibile()) return;
+
+    var username = document.getElementById("username").value.trim();
+    var password = document.getElementById("password").value;
+    var nome = document.getElementById("nome").value.trim();
+    var messaggio = document.getElementById("messaggio").value;
+
+    esito.className = "esito";
+    esito.textContent = "CIFRATURA IN CORSO...";
+
+    var voce = await CRIPTO.cifra(username, password, nome, messaggio);
+    var promemoria = nome.replace(/[\r\n]/g, " ");
+
+    risultato.textContent =
+      "  // " + promemoria + "\n" +
+      "  {\n" +
+      "    id: " + testoJs(voce.id) + ",\n" +
+      "    sale: " + testoJs(voce.sale) + ",\n" +
+      "    iv: " + testoJs(voce.iv) + ",\n" +
+      "    dati: " + testoJs(voce.dati) + "\n" +
+      "  },\n";
+
+    esito.className = "esito ok";
+    esito.textContent = "BLOCCO PRONTO";
+  });
+
+  document.getElementById("copia").addEventListener("click", async function () {
+    var testo = risultato.textContent;
+    if (!testo || testo === "—") return;
+    try {
+      await navigator.clipboard.writeText(testo);
+      this.textContent = "Copiato!";
+    } catch (err) {
+      // Ripiego: seleziona il testo per copiarlo a mano
+      var r = document.createRange();
+      r.selectNodeContents(risultato);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      this.textContent = "Selezionato: copialo a mano";
+    }
+    var b = this;
+    setTimeout(function () { b.textContent = "Copia"; }, 2500);
+  });
+</script>
+</body>
+</html>

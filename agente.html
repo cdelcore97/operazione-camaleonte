@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fascicolo personale · Operazione Camaleonte</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <main class="contenitore">
+    <div class="barra">
+      <span class="live">Canale protetto</span>
+      <span id="livello">Fascicolo personale</span>
+      <span id="orologio">--:--:--</span>
+    </div>
+
+    <div class="timbro">TOP SECRET</div>
+    <p class="agenzia">AGENZIA · SERVIZIO SEGRETO</p>
+    <h1 class="piccolo" id="saluto">&nbsp;</h1>
+
+    <div class="messaggio riquadro" style="margin-top: 2.2rem;">
+      <div class="intestazione-msg" id="intestazione">MESSAGGIO CRIPTATO · DECODIFICA IN CORSO...</div>
+      <div><span class="testo-msg" id="testo"></span><span class="cursore" id="cursore">&nbsp;</span></div>
+    </div>
+
+    <div class="zona-bottone">
+      <button class="bottone secondario" id="esci" type="button">Esci</button>
+    </div>
+  </main>
+
+  <footer>Questo messaggio si autodistruggerà dopo la lettura</footer>
+
+<script>
+  function orologio() {
+    document.getElementById("orologio").textContent =
+      new Date().toLocaleTimeString("it-IT", { hour12: false });
+  }
+  orologio();
+  setInterval(orologio, 1000);
+
+  document.getElementById("esci").addEventListener("click", function () {
+    try { sessionStorage.removeItem("agente"); } catch (e) {}
+    window.location.href = "accesso.html";
+  });
+
+  // Dati dell'agente, decifrati al momento dell'accesso
+  var agente = null;
+  try { agente = JSON.parse(sessionStorage.getItem("agente")); } catch (e) {}
+
+  if (!agente) {
+    // Nessun accesso valido: si torna alla pagina di login
+    window.location.replace("accesso.html");
+  } else {
+    var nome = agente.nome || agente.username;
+    document.getElementById("saluto").textContent = "Benvenuto, " + nome;
+    document.getElementById("livello").textContent = "Agente: " + String(agente.username).toUpperCase();
+
+    var messaggio = String(agente.messaggio || "Nessun messaggio per te, per ora.");
+    var testo = document.getElementById("testo");
+
+    // Dopo una breve "decodifica", il messaggio appare come scritto a macchina
+    setTimeout(function () {
+      document.getElementById("intestazione").textContent =
+        "MESSAGGIO PER " + nome.toUpperCase() + " · DECODIFICATO";
+      (function scrivi(n) {
+        testo.textContent = messaggio.slice(0, n);
+        if (n < messaggio.length) {
+          setTimeout(function () { scrivi(n + 1); }, 28);
+        } else {
+          document.getElementById("cursore").style.display = "none";
+        }
+      })(0);
+    }, 1200);
+  }
+</script>
+</body>
+</html>
