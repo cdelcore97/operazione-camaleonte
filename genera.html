@@ -61,6 +61,10 @@
       <label for="messaggio">Messaggio personale</label>
       <textarea id="messaggio" required></textarea>
 
+      <label for="immagine">Immagine (facoltativa)</label>
+      <input type="text" id="immagine" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="es. colomba.jpg">
+      <p class="nota">Scrivi solo il nome del file caricato nella cartella <strong>immagini</strong>, maiuscole comprese. Lascia vuoto se non c'è.</p>
+
       <button type="submit" class="bottone">Genera blocco</button>
       <p class="esito" id="esito" role="status"></p>
     </form>
@@ -97,12 +101,13 @@
     var password = document.getElementById("password").value;
     var nome = document.getElementById("nome").value.trim();
     var messaggio = document.getElementById("messaggio").value;
+    var immagine = document.getElementById("immagine").value.trim();
 
     esito.className = "esito";
     esito.textContent = "CIFRATURA IN CORSO...";
 
-    var voce = await CRIPTO.cifra(username, password, nome, messaggio);
-    var promemoria = nome.replace(/[\r\n]/g, " ");
+    var voce = await CRIPTO.cifra(username, password, nome, messaggio, immagine);
+    var promemoria = nome.replace(/[\r\n]/g, " ") + (immagine ? " (immagine: " + immagine + ")" : "");
 
     risultato.textContent =
       "  // " + promemoria + "\n" +

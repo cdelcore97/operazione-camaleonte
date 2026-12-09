@@ -21,6 +21,10 @@
     <div class="messaggio riquadro" style="margin-top: 2.2rem;">
       <div class="intestazione-msg" id="intestazione">MESSAGGIO CRIPTATO · DECODIFICA IN CORSO...</div>
       <div><span class="testo-msg" id="testo"></span><span class="cursore" id="cursore">&nbsp;</span></div>
+      <figure class="foto" id="foto" hidden>
+        <img id="fotoImg" alt="">
+        <figcaption>DOCUMENTO ALLEGATO</figcaption>
+      </figure>
     </div>
 
     <div class="zona-bottone">
@@ -58,6 +62,21 @@
     var messaggio = String(agente.messaggio || "Nessun messaggio per te, per ora.");
     var testo = document.getElementById("testo");
 
+    // Immagine facoltativa: file nella cartella "immagini" oppure indirizzo completo
+    var foto = document.getElementById("foto");
+    var fotoImg = document.getElementById("fotoImg");
+    var immagine = String(agente.immagine || "").trim();
+    if (immagine) {
+      fotoImg.src = /^https?:\/\//i.test(immagine) ? immagine : "immagini/" + encodeURIComponent(immagine);
+      fotoImg.alt = "Immagine per " + nome;
+      fotoImg.onerror = function () { foto.remove(); }; // file mancante: non mostra nulla
+    }
+    function mostraImmagine() {
+      if (!immagine || !document.getElementById("foto")) return;
+      foto.hidden = false;
+      requestAnimationFrame(function () { foto.classList.add("visibile"); });
+    }
+
     // Dopo una breve "decodifica", il messaggio appare come scritto a macchina
     setTimeout(function () {
       document.getElementById("intestazione").textContent =
@@ -68,6 +87,7 @@
           setTimeout(function () { scrivi(n + 1); }, 28);
         } else {
           document.getElementById("cursore").style.display = "none";
+          mostraImmagine();
         }
       })(0);
     }, 1200);

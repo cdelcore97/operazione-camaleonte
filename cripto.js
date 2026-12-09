@@ -4,7 +4,7 @@
    Come funziona:
    - lo username non viene salvato in chiaro: si salva solo una sua
      "impronta" (hash SHA-256), da cui non si può risalire al nome;
-   - nome e messaggio vengono cifrati con AES-256, usando una chiave
+   - nome, messaggio e nome dell'immagine vengono cifrati con AES-256, usando una chiave
      ricavata dalla password (PBKDF2, 200.000 passaggi);
    - la password non viene salvata da nessuna parte.
    Senza la password giusta il messaggio non si può leggere.
@@ -58,11 +58,11 @@ var CRIPTO = (function () {
   }
 
   // Crea la voce cifrata da incollare in utenti.js
-  async function cifra(username, password, nome, messaggio) {
+  async function cifra(username, password, nome, messaggio, immagine) {
     var sale = crypto.getRandomValues(new Uint8Array(16));
     var iv = crypto.getRandomValues(new Uint8Array(12));
     var k = await chiave(password, sale);
-    var contenuto = JSON.stringify({ username: normalizza(username), nome: nome, messaggio: messaggio });
+    var contenuto = JSON.stringify({ username: normalizza(username), nome: nome, messaggio: messaggio, immagine: immagine || "" });
     var cifrato = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, enc.encode(contenuto));
     return {
       id: await impronta(username),
@@ -72,7 +72,7 @@ var CRIPTO = (function () {
     };
   }
 
-  // Prova ad aprire una voce: restituisce {username, nome, messaggio} oppure null
+  // Prova ad aprire una voce: restituisce {username, nome, messaggio, immagine} oppure null
   async function decifra(voce, password) {
     try {
       var k = await chiave(password, daBase64(voce.sale));
