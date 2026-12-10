@@ -27,14 +27,17 @@
       </figure>
     </div>
 
-    <div class="zona-bottone" style="gap:1rem; flex-wrap:wrap;">
-      <a class="bottone" id="vaiCruci" href="crucipuzzle.html" hidden>Crucipuzzle</a>
+    <section class="sezione-cruci" id="cruci" hidden></section>
+
+    <div class="zona-bottone">
       <button class="bottone secondario" id="esci" type="button">Esci</button>
     </div>
   </main>
 
   <footer>Questo messaggio si autodistruggerà dopo la lettura</footer>
 
+<script src="crucipuzzle-dati.js"></script>
+<script src="crucipuzzle.js"></script>
 <script>
   function orologio() {
     document.getElementById("orologio").textContent =
@@ -60,7 +63,8 @@
     document.getElementById("saluto").textContent = "Benvenuto, " + nome;
     document.getElementById("livello").textContent = "Agente: " + String(agente.username).toUpperCase();
 
-    if (agente.cruci) document.getElementById("vaiCruci").hidden = false;
+    // crucipuzzle assegnato (se c'è) direttamente nella pagina
+    if (agente.cruci) avviaCrucipuzzle(agente, document.getElementById("cruci"));
     var messaggio = String(agente.messaggio || "Nessun messaggio per te, per ora.");
     var testo = document.getElementById("testo");
 

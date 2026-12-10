@@ -412,5 +412,62 @@ footer {
   *, *::before, *::after { animation: none !important; }
 }
 
+/* ================= Crucipuzzle nella pagina personale ================= */
+.sezione-cruci { margin-top: 2.5rem; text-align: center; }
+.sezione-cruci .intest {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.4rem;
+  border-bottom: 1px dashed var(--verde-scuro); padding-bottom: 0.5rem; margin-bottom: 0.8rem; text-align: left;
+}
+.sezione-cruci .intest .etich { font-size: 0.75rem; letter-spacing: 0.25em; color: var(--grigio); }
+.sezione-cruci .intest .tempo { font-size: 0.8rem; letter-spacing: 0.15em; color: var(--grigio); }
+.sezione-cruci h2 {
+  font-size: clamp(1.1rem, 4.5vw, 1.6rem); letter-spacing: 0.12em; text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(51,255,102,0.5); margin-bottom: 0.3rem;
+}
+.sezione-cruci .info { color: var(--grigio); font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 1rem; line-height: 1.6; }
+.sezione-cruci .info b { color: var(--verde); font-weight: normal; }
+
+.cruci-area { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; align-items: flex-start; }
+.griglia-wrap { padding: 0.7rem; }
+.cruci-griglia { display: grid; gap: 2px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.cella {
+  width: var(--lato); height: var(--lato); display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-weight: bold; font-size: calc(var(--lato) * 0.55); color: var(--verde);
+  background: rgba(0, 30, 10, 0.9); border: 1px solid var(--verde-scuro); cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.cella.inizio { background: var(--verde); color: var(--nero); }
+.cella.selezione { background: rgba(51, 255, 102, 0.45); color: var(--nero); }
+.cella.trovata { background: #0f5c26; color: #d8ffe2; border-color: #1f8f42; }
+.cella.libera { background: var(--rosso); color: #fff; border-color: #ff8080;
+  box-shadow: 0 0 10px rgba(255, 59, 59, 0.7); animation: pulsa 1.6s infinite; }
+@keyframes pulsa { 50% { box-shadow: 0 0 2px rgba(255, 59, 59, 0.3); } }
+.cella.errore { background: #5a0d0d; color: #ffb3b3; }
+
+.cruci-lato { min-width: 200px; flex: 1; max-width: 260px; text-align: left; }
+.elenco-parole { padding: 1rem 1.1rem; }
+.elenco-parole .t { font-size: 0.7rem; letter-spacing: 0.25em; color: var(--grigio); margin-bottom: 0.6rem; }
+.elenco-parole ul { list-style: none; columns: 2; column-gap: 0.8rem; }
+.elenco-parole li { font-size: 0.85rem; letter-spacing: 0.06em; padding: 0.12rem 0; break-inside: avoid; }
+.elenco-parole li::before { content: "▢ "; color: var(--verde-scuro); }
+.elenco-parole li.ok { color: var(--grigio); text-decoration: line-through; opacity: 0.6; }
+.elenco-parole li.ok::before { content: "■ "; color: var(--verde); }
+.contatore { margin-top: 0.8rem; font-size: 0.8rem; color: var(--grigio); letter-spacing: 0.1em; }
+.direzioni { margin-top: 0.5rem; font-size: 1.1rem; letter-spacing: 0.3em; }
+.aiuto { font-size: 0.75rem; color: var(--grigio); margin-top: 0.9rem; line-height: 1.6; letter-spacing: 0.04em; }
+
+.finale { display: none; margin-top: 1.4rem; padding: 1.2rem; text-align: center; }
+.finale.visibile { display: block; }
+.finale p { color: var(--grigio); line-height: 1.6; font-size: 0.9rem; margin-bottom: 1rem; }
+.finale input {
+  width: 5.5rem; font-family: var(--mono); font-size: 1.6rem; text-align: center;
+  background: #000; color: var(--verde); border: 2px solid var(--verde); padding: 0.4rem;
+}
+.finale .bottone { margin-top: 1rem; }
+.messaggio-finale { margin-top: 1rem; min-height: 1.5em; font-weight: bold; letter-spacing: 0.2em; }
+.messaggio-finale.ok { color: var(--verde); }
+.messaggio-finale.no { color: var(--rosso); }
+.cruci-ricomincia { margin-top: 1.2rem; }
+
 /* un elemento nascosto resta nascosto anche se ha uno stile proprio */
 [hidden] { display: none !important; }
