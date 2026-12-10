@@ -411,3 +411,6 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
 }
+
+/* un elemento nascosto resta nascosto anche se ha uno stile proprio */
+[hidden] { display: none !important; }

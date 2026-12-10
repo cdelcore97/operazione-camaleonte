@@ -27,7 +27,8 @@
       </figure>
     </div>
 
-    <div class="zona-bottone">
+    <div class="zona-bottone" style="gap:1rem; flex-wrap:wrap;">
+      <a class="bottone" id="vaiCruci" href="crucipuzzle.html" hidden>Crucipuzzle</a>
       <button class="bottone secondario" id="esci" type="button">Esci</button>
     </div>
   </main>
@@ -59,6 +60,7 @@
     document.getElementById("saluto").textContent = "Benvenuto, " + nome;
     document.getElementById("livello").textContent = "Agente: " + String(agente.username).toUpperCase();
 
+    if (agente.cruci) document.getElementById("vaiCruci").hidden = false;
     var messaggio = String(agente.messaggio || "Nessun messaggio per te, per ora.");
     var testo = document.getElementById("testo");
 

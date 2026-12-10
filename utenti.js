@@ -7,7 +7,7 @@
    PER AGGIUNGERE UN AGENTE
    1. Apri la pagina genera.html del sito (es. https://tuonome.github.io/operazione-camaleonte/genera.html).
    2. Scrivi username, password, nome, messaggio e, se vuoi, il nome di
-      un'immagine della cartella "immagini". Poi premi "Genera blocco" e "Copia".
+      un'immagine della cartella "immagini" e il crucipuzzle assegnato. Poi premi "Genera blocco" e "Copia".
    3. Incolla il blocco qui sotto, subito prima della riga  ];
    4. Salva il file (su GitHub: "Commit changes").
 
@@ -23,20 +23,20 @@
 
 var UTENTI = [
 
-  // Agente 001
+  // Agente 001 (crucipuzzle: semplici-1)
   {
     id: "ee9008b0466a9c5089580171fa8f7357bd1de71d8937bad0422528f88de98def",
-    sale: "Pvr/m+5i0vQGgX5gZ637/g==",
-    iv: "smHQJtWIoC5iZ4Vk",
-    dati: "4e+5SKew9oCN9nlwPggpXE6PzVS2RkDPhEcLCjdxdTzn+S4lam7slLa5jNyTJl5vMOH0wte4xTQuxizVXWkmpc8vUAuM4URMUwIPShscRGUuuc4tNtjOY6+RVtd5yiQ5KQGKtKwyZPRmgSoOlzOhm7oZg0fafMfB1bYY8BLcqrHxVca4ZMaH6REkhCa1eIJW38H/cpVWYDeY9XX13LPBfsOynhegrjmpuqgYf1MrSt9iYSpq7Kf4rtcjQb+LrnnEvL3N/iS8w+neJlXefkZbnAFI3q+UvOGtczfh7nU2vI4zGhuT5lULoJDcF8bZvP5Sa2+fD/DKYe3OynXyX4VnTFbH5kAzLw93JYE="
+    sale: "F3lYx4IHtIpxPW0jMFoyeQ==",
+    iv: "VaYyWKWfMDXzbxda",
+    dati: "CgBsymJLtTiPWx6Uso68MfCvLNPI3tLe0bZOTKIKRckpcIflgciYoz8ksv6X2n0PDpEAtbLmotQUg/gMOqMhRv8cnzu4aN48+MjaWdiZDDBhg8rXqmESFtYeqp3oB+e6Kwz8EE4ZQ3LglrtUfNrqbOC9sAInXPliBHNFwkP4qNLIwq2WWwY/HVf+2rfyvb02il8UXGDZQ2zgPbfwr6BPasD0FOo0n4FecPu32Vd3oazJAE4XNc9qm/xnlqMyhm3uvUfOfjgkb6Fp8gKcF5IUfevx5eGoo8hpAG7nq63wsxpFvPOgALkdpUuNEMjzAnVeDb7oPUSuawzPqDeNhuadI9v9yBgpod+seqfUxrfpSxawIAp3QSw="
   },
 
-  // Agente Colomba (immagine: esempio.jpg)
+  // Agente Colomba (immagine: esempio.jpg) (crucipuzzle: difficili-11)
   {
     id: "4935fedcc4e4ab95c317a09f297a1e2ea31fcf02fd08a39d04d0382cc987451d",
-    sale: "mgI0IDkJKB/R5u5NqSRbbw==",
-    iv: "9bDDI4wTB6oaxG+g",
-    dati: "9IXmx/XS0aL9vN//XjDNjLaJ9gQm2/7inKB6K9NRPgLishMHnOFBj1rIj9ZVorZOCr8H8APXnmBnl8yjHZnxJa3aSGxm1DQBVdrbCfww0OVYLGYbriIv/cAhS49XQAxJyoW/OadSHG4w8H+kgBkh7U6DXUHVr2/sirfisKHVmfSdp0FlZ9Fu4wbK3HIEmL4VCEVTaxvAztw2cl6m0YdV3eEXVewkgJPCwq5Ajle07Wia+8bNKTT41wePz2JzymKFGQB8rfirlFVyp7tPPeLDdydpBLO4kZxqrlG0S0a5OXS+Ia+HMehDhN2itw=="
+    sale: "GzEJ5bJqQss3z4EhCIJwMA==",
+    iv: "QyF90CLJhewof9q/",
+    dati: "xDXv8qq+r82yZv/0MTCmbntmRDRTYC6Pep0u/1n5Js5yQ3quLowDlQvBcY3HiDOabeBm6SAeA4Rlvi/mtffRXVA6Ljqh+9XBnpseTmXooBQXxvYRwbv2fJVi/lTbZk7wRQC2yk1klXIbb9qtIwUm8Hf1oAJkbuoMKhX+TQ3jIFR3I+F1klFVq5cK2jdxsCNJ40Ak9VUFXOaEmbONwrHxQ9pt1V/f3Aj9L6kmRr/aW+hJy5UbVjAYxQy3Nczjb9UCWseQ7BfsseSi8RtoKji+XxPvSKBJRB3ab9yVgs7yB9pxXcUfSQPeDvDKEwt+fqp0dGJ+oDrD90EU3Nx9MqNMFk6D"
   },
 
 ];

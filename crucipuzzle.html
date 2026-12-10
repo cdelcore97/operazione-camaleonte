@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crucipuzzle · Operazione Camaleonte</title>
+<link rel="stylesheet" href="stile.css">
+<style>
+  body { justify-content: flex-start; padding-top: 1.2rem; }
+  .contenitore { max-width: 760px; }
+  .barra { margin-bottom: 1.2rem; }
+  h1.piccolo { margin-bottom: 0.4rem; }
+  .info {
+    color: var(--grigio);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .info b { color: var(--verde); font-weight: normal; }
+
+  .area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .griglia-wrap { padding: 0.7rem; }
+  .griglia {
+    display: grid;
+    gap: 2px;
+    touch-action: none;           /* il dito seleziona invece di scorrere la pagina */
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .cella {
+    width: var(--lato);
+    height: var(--lato);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-weight: bold;
+    font-size: calc(var(--lato) * 0.55);
+    color: var(--verde);
+    background: rgba(0, 30, 10, 0.9);
+    border: 1px solid var(--verde-scuro);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .cella.inizio { background: var(--verde); color: var(--nero); }
+  .cella.selezione { background: rgba(51, 255, 102, 0.45); color: var(--nero); }
+  .cella.trovata { background: #0f5c26; color: #d8ffe2; border-color: #1f8f42; }
+  .cella.libera { background: var(--rosso); color: #fff; border-color: #ff8080;
+    box-shadow: 0 0 10px rgba(255, 59, 59, 0.7); animation: pulsa 1.6s infinite; }
+  @keyframes pulsa { 50% { box-shadow: 0 0 2px rgba(255, 59, 59, 0.3); } }
+  .cella.errore { background: #5a0d0d; color: #ffb3b3; }
+
+  .lato { min-width: 200px; flex: 1; max-width: 260px; text-align: left; }
+  .elenco-parole { padding: 1rem 1.1rem; }
+  .elenco-parole .t {
+    font-size: 0.7rem; letter-spacing: 0.25em; color: var(--grigio); margin-bottom: 0.6rem;
+  }
+  .elenco-parole ul { list-style: none; columns: 2; column-gap: 0.8rem; }
+  .elenco-parole li {
+    font-size: 0.85rem; letter-spacing: 0.06em; padding: 0.12rem 0; break-inside: avoid;
+  }
+  .elenco-parole li::before { content: "▢ "; color: var(--verde-scuro); }
+  .elenco-parole li.ok { color: var(--grigio); text-decoration: line-through; opacity: 0.6; }
+  .elenco-parole li.ok::before { content: "■ "; color: var(--verde); }
+  .contatore { margin-top: 0.8rem; font-size: 0.8rem; color: var(--grigio); letter-spacing: 0.1em; }
+  .direzioni { margin-top: 0.5rem; font-size: 1.1rem; letter-spacing: 0.3em; }
+
+  .aiuto { font-size: 0.75rem; color: var(--grigio); margin-top: 0.9rem; line-height: 1.6; letter-spacing: 0.04em; }
+
+  .finale { display: none; margin-top: 1.4rem; padding: 1.2rem; text-align: center; }
+  .finale.visibile { display: block; }
+  .finale p { color: var(--grigio); line-height: 1.6; font-size: 0.9rem; margin-bottom: 1rem; }
+  .finale input {
+    width: 5.5rem; font-family: var(--mono); font-size: 1.6rem; text-align: center;
+    background: #000; color: var(--verde); border: 2px solid var(--verde); padding: 0.4rem;
+  }
+  .finale .bottone { margin-top: 1rem; }
+  .messaggio-finale { margin-top: 1rem; min-height: 1.5em; font-weight: bold; letter-spacing: 0.2em; }
+  .messaggio-finale.ok { color: var(--verde); }
+  .messaggio-finale.no { color: var(--rosso); }
+
+  .avviso { color: var(--rosso); margin: 2rem 0; letter-spacing: 0.15em; }
+</style>
+</head>
+<body>
+  <main class="contenitore">
+    <div class="barra">
+      <span class="live">Addestramento reclute</span>
+      <span id="chi">Agente</span>
+      <span id="tempo">00:00</span>
+    </div>
+
+    <p class="agenzia">CRUCIPUZZLE DELLE SPIE</p>
+    <h1 class="piccolo" id="titolo">&nbsp;</h1>
+    <p class="info" id="info"></p>
+
+    <div id="gioco" hidden>
+      <div class="area">
+        <div class="riquadro griglia-wrap"><div class="griglia" id="griglia"></div></div>
+        <div class="lato">
+          <div class="riquadro elenco-parole">
+            <div class="t">PAROLE DA TROVARE</div>
+            <ul id="parole"></ul>
+            <div class="contatore" id="contatore"></div>
+            <div class="direzioni" id="direzioni"></div>
+          </div>
+          <p class="aiuto">Tocca la <b>prima</b> e poi l'<b>ultima</b> lettera di una parola, oppure trascina il dito sopra la parola.</p>
+        </div>
+      </div>
+
+      <div class="riquadro finale" id="finale">
+        <p>Tutte le parole trovate! Le lettere rimaste libere ora sono <b style="color:var(--rosso)">rosse</b>:
+          leggetele in ordine, da sinistra a destra e dall'alto in basso, e scoprirete una frase famosa dei film di spionaggio.<br>
+          <b>Quante lettere ha la frase segreta?</b></p>
+        <input type="number" id="risposta" min="1" max="99" inputmode="numeric" aria-label="Numero di lettere">
+        <br><button class="bottone" id="verifica" type="button">Verifica</button>
+        <p class="messaggio-finale" id="esitoFinale" role="status"></p>
+      </div>
+    </div>
+
+    <p class="avviso" id="avviso" hidden></p>
+
+    <div class="zona-bottone" style="gap:1rem; flex-wrap:wrap;">
+      <a class="bottone secondario" href="agente.html">&lt; Fascicolo</a>
+      <button class="bottone secondario" id="ricomincia" type="button" hidden>Ricomincia</button>
+    </div>
+  </main>
+
+<script src="crucipuzzle-dati.js"></script>
+<script>
+(function () {
+  // ---------- chi è l'agente e quale crucipuzzle ha ----------
+  var agente = null;
+  try { agente = JSON.parse(sessionStorage.getItem("agente")); } catch (e) {}
+  if (!agente) { window.location.replace("accesso.html"); return; }
+
+  var codice = String(agente.cruci || "").trim();
+  var dati = (typeof CRUCIPUZZLE !== "undefined") ? CRUCIPUZZLE[codice] : null;
+  document.getElementById("chi").textContent = "Agente: " + String(agente.nome || agente.username).toUpperCase();
+
+  if (!dati) {
+    document.getElementById("titolo").textContent = "Nessun crucipuzzle";
+    var av = document.getElementById("avviso");
+    av.hidden = false;
+    av.textContent = "Il Quartier Generale non ti ha ancora assegnato un crucipuzzle.";
+    return;
+  }
+
+  document.getElementById("titolo").textContent = dati.titolo;
+  var regole = {
+    "Semplice": "Parole solo da sinistra a destra e dall'alto in basso.",
+    "Medio": "Parole da sinistra a destra, dall'alto in basso e anche in diagonale.",
+    "Difficile": "Parole anche al contrario: da destra a sinistra e dal basso in alto. Niente diagonali."
+  };
+  document.getElementById("info").innerHTML =
+    "Livello <b>" + dati.livello + "</b> · " + regole[dati.livello];
+  var frecce = { "0,1": "→", "1,0": "↓", "1,1": "↘", "-1,1": "↗", "0,-1": "←", "-1,0": "↑" };
+  document.getElementById("direzioni").textContent =
+    dati.direzioni.map(function (d) { return frecce[d.join(",")]; }).join(" ");
+
+  var R = dati.griglia.length, C = dati.griglia[0].length;
+  var chiaveSalvataggio = "cruci:" + (agente.username || "") + ":" + codice;
+
+  // ---------- stato ----------
+  var trovate = {};        // parola -> [[r,c],...]
+  var inizio = null;       // [r,c] del primo tocco
+  var trascinando = false, mossoTrascinando = false;
+  var celle = [];
+  var avvio = Date.now();
+
+  try {
+    var salvato = JSON.parse(localStorage.getItem(chiaveSalvataggio) || "null");
+    if (salvato && salvato.trovate) { trovate = salvato.trovate; avvio = salvato.avvio || avvio; }
+  } catch (e) {}
+
+  function salva() {
+    try { localStorage.setItem(chiaveSalvataggio, JSON.stringify({ trovate: trovate, avvio: avvio })); } catch (e) {}
+  }
+
+  // ---------- griglia ----------
+  var griglia = document.getElementById("griglia");
+  var spazio = Math.min(window.innerWidth - 60, 520);
+  var lato = Math.max(24, Math.min(44, Math.floor(spazio / C) - 2));
+  griglia.style.setProperty("--lato", lato + "px");
+  griglia.style.gridTemplateColumns = "repeat(" + C + ", " + lato + "px)";
+
+  for (var r = 0; r < R; r++) {
+    celle.push([]);
+    for (var c = 0; c < C; c++) {
+      var d = document.createElement("div");
+      d.className = "cella";
+      d.textContent = dati.griglia[r][c];
+      d.dataset.r = r; d.dataset.c = c;
+      griglia.appendChild(d);
+      celle[r].push(d);
+    }
+  }
+
+  // ---------- elenco parole ----------
+  var ul = document.getElementById("parole");
+  var voci = {};
+  dati.parole.forEach(function (p) {
+    var li = document.createElement("li");
+    li.textContent = p;
+    ul.appendChild(li);
+    voci[p] = li;
+  });
+
+  // ---------- logica di selezione ----------
+  function segmento(a, b) {
+    var dr = b[0] - a[0], dc = b[1] - a[1];
+    var n = Math.max(Math.abs(dr), Math.abs(dc));
+    if (n === 0) return null;
+    if (!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) return null;  // non è una linea retta
+    var sr = Math.sign(dr), sc = Math.sign(dc), out = [];
+    for (var i = 0; i <= n; i++) out.push([a[0] + sr * i, a[1] + sc * i]);
+    return { celle: out, dir: [sr, sc] };
+  }
+
+  function ammessa(dir) {
+    return dati.direzioni.some(function (d) { return d[0] === dir[0] && d[1] === dir[1]; });
+  }
+
+  function prova(a, b) {
+    var s = segmento(a, b);
+    if (!s) return false;
+    var testo = s.celle.map(function (x) { return dati.griglia[x[0]][x[1]]; }).join("");
+    var rovescio = testo.split("").reverse().join("");
+    for (var i = 0; i < dati.parole.length; i++) {
+      var p = dati.parole[i];
+      if (trovate[p]) continue;
+      // letta nel verso della selezione, oppure selezionata dall'ultima lettera alla prima
+      if ((testo === p && ammessa(s.dir)) || (rovescio === p && ammessa([-s.dir[0], -s.dir[1]]))) {
+        trovate[p] = s.celle;
+        salva();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function pulisciSelezione() {
+    for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+      celle[r][c].classList.remove("inizio", "selezione", "errore");
+    }
+  }
+
+  function mostraSelezione(a, b) {
+    pulisciSelezione();
+    celle[a[0]][a[1]].classList.add("inizio");
+    if (!b) return;
+    var s = segmento(a, b);
+    if (s) s.celle.forEach(function (x) { celle[x[0]][x[1]].classList.add("selezione"); });
+  }
+
+  function errore(a, b) {
+    var s = segmento(a, b);
+    var lista = s ? s.celle : [a, b];
+    lista.forEach(function (x) { celle[x[0]][x[1]].classList.add("errore"); });
+    setTimeout(pulisciSelezione, 350);
+  }
+
+  function aggiorna() {
+    var coperte = {};
+    Object.keys(trovate).forEach(function (p) {
+      trovate[p].forEach(function (x) { coperte[x[0] + "," + x[1]] = true; });
+      if (voci[p]) voci[p].classList.add("ok");
+    });
+    var finito = dati.parole.every(function (p) { return trovate[p]; });
+    for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+      var k = r + "," + c;
+      celle[r][c].classList.toggle("trovata", !!coperte[k]);
+      celle[r][c].classList.toggle("libera", finito && !coperte[k]);
+    }
+    document.getElementById("contatore").textContent =
+      "Trovate: " + Object.keys(trovate).length + " / " + dati.parole.length;
+    document.getElementById("finale").classList.toggle("visibile", finito);
+    document.getElementById("ricomincia").hidden = Object.keys(trovate).length === 0;
+    return coperte;
+  }
+
+  function cellaDa(evento) {
+    var el = document.elementFromPoint(evento.clientX, evento.clientY);
+    if (!el || !el.classList.contains("cella")) return null;
+    return [Number(el.dataset.r), Number(el.dataset.c)];
+  }
+
+  griglia.addEventListener("pointerdown", function (e) {
+    var x = cellaDa(e);
+    if (!x) return;
+    e.preventDefault();
+    if (inizio && (inizio[0] !== x[0] || inizio[1] !== x[1])) {
+      // secondo tocco: chiude la selezione
+      var a = inizio; inizio = null;
+      if (prova(a, x)) { pulisciSelezione(); aggiorna(); } else { pulisciSelezione(); errore(a, x); }
+      return;
+    }
+    inizio = x;
+    trascinando = true;
+    mossoTrascinando = false;
+    mostraSelezione(x, null);
+  });
+
+  griglia.addEventListener("pointermove", function (e) {
+    if (!trascinando || !inizio) return;
+    var x = cellaDa(e);
+    if (!x) return;
+    if (x[0] !== inizio[0] || x[1] !== inizio[1]) mossoTrascinando = true;
+    mostraSelezione(inizio, x);
+  });
+
+  window.addEventListener("pointerup", function (e) {
+    if (!trascinando) return;
+    trascinando = false;
+    if (!mossoTrascinando || !inizio) return;   // era un tocco singolo: si aspetta il secondo
+    var x = cellaDa(e);
+    var a = inizio; inizio = null;
+    if (x && prova(a, x)) { pulisciSelezione(); aggiorna(); }
+    else if (x) { pulisciSelezione(); errore(a, x); }
+    else pulisciSelezione();
+  });
+
+  // ---------- fine gioco ----------
+  document.getElementById("verifica").addEventListener("click", function () {
+    var coperte = aggiorna();
+    var libere = R * C - Object.keys(coperte).length;
+    var v = parseInt(document.getElementById("risposta").value, 10);
+    var esito = document.getElementById("esitoFinale");
+    if (v === libere) {
+      esito.className = "messaggio-finale ok";
+      esito.textContent = "CODICE CORRETTO: " + libere;
+    } else {
+      esito.className = "messaggio-finale no";
+      esito.textContent = "NON TORNA. RICONTATE!";
+    }
+  });
+
+  document.getElementById("ricomincia").addEventListener("click", function () {
+    if (!window.confirm("Ricominciare da capo questo crucipuzzle?")) return;
+    trovate = {}; avvio = Date.now(); salva();
+    Object.keys(voci).forEach(function (p) { voci[p].classList.remove("ok"); });
+    document.getElementById("risposta").value = "";
+    document.getElementById("esitoFinale").textContent = "";
+    aggiorna();
+  });
+
+  // ---------- cronometro ----------
+  function tempo() {
+    var s = Math.floor((Date.now() - avvio) / 1000);
+    var m = Math.floor(s / 60);
+    document.getElementById("tempo").textContent =
+      (m < 10 ? "0" : "") + m + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+  }
+  tempo();
+  setInterval(tempo, 1000);
+
+  document.getElementById("gioco").hidden = false;
+  aggiorna();
+})();
+</script>
+</body>
+</html>

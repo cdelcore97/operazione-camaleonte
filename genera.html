@@ -22,6 +22,11 @@
     resize: vertical;
   }
   .modulo textarea:focus { outline: none; border-color: var(--verde); }
+  .scelta {
+    display: block; width: 100%; font-family: var(--mono); font-size: 1rem; color: var(--verde);
+    background: #000; border: 1px solid var(--verde-scuro); padding: 0.7rem 0.8rem; margin-bottom: 0.6rem;
+  }
+  .scelta:focus { outline: none; border-color: var(--verde); }
   .risultato {
     min-height: 7rem;
     font-size: 0.75rem;
@@ -65,6 +70,12 @@
       <input type="text" id="immagine" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="es. colomba.jpg">
       <p class="nota">Scrivi solo il nome del file caricato nella cartella <strong>immagini</strong>, maiuscole comprese. Lascia vuoto se non c'è.</p>
 
+      <label for="cruci">Crucipuzzle (facoltativo)</label>
+      <select id="cruci" class="scelta">
+        <option value="">— nessuno —</option>
+      </select>
+      <p class="nota">Lo stesso numero delle schede stampate.</p>
+
       <button type="submit" class="bottone">Genera blocco</button>
       <p class="esito" id="esito" role="status"></p>
     </form>
@@ -79,8 +90,29 @@
     <a class="link-indietro" href="index.html">&lt; Torna al sito</a>
   </main>
 
+<script src="crucipuzzle-dati.js"></script>
 <script src="cripto.js"></script>
 <script>
+  // menu dei crucipuzzle
+  (function () {
+    var sel = document.getElementById("cruci");
+    if (typeof CRUCIPUZZLE === "undefined") return;
+    var gruppi = { semplici: "Semplici", medi: "Medi", difficili: "Difficili" };
+    Object.keys(gruppi).forEach(function (g) {
+      var og = document.createElement("optgroup");
+      og.label = gruppi[g];
+      for (var n = 1; n <= 12; n++) {
+        var k = g + "-" + n, d = CRUCIPUZZLE[k];
+        if (!d) continue;
+        var o = document.createElement("option");
+        o.value = k;
+        o.textContent = gruppi[g] + " " + n + " · " + d.titolo;
+        og.appendChild(o);
+      }
+      sel.appendChild(og);
+    });
+  })();
+
   var esito = document.getElementById("esito");
   var risultato = document.getElementById("risultato");
 
@@ -102,12 +134,13 @@
     var nome = document.getElementById("nome").value.trim();
     var messaggio = document.getElementById("messaggio").value;
     var immagine = document.getElementById("immagine").value.trim();
+    var cruci = document.getElementById("cruci").value;
 
     esito.className = "esito";
     esito.textContent = "CIFRATURA IN CORSO...";
 
-    var voce = await CRIPTO.cifra(username, password, nome, messaggio, immagine);
-    var promemoria = nome.replace(/[\r\n]/g, " ") + (immagine ? " (immagine: " + immagine + ")" : "");
+    var voce = await CRIPTO.cifra(username, password, nome, messaggio, immagine, cruci);
+    var promemoria = nome.replace(/[\r\n]/g, " ") + (immagine ? " (immagine: " + immagine + ")" : "") + (cruci ? " (crucipuzzle: " + cruci + ")" : "");
 
     risultato.textContent =
       "  // " + promemoria + "\n" +
