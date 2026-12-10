@@ -46,5 +46,14 @@ var UTENTI = [
     iv: "bVBSx5381gSjXWwS",
     dati: "iSFchygQY7Pg3Xi04NklBVUK/H0PGiPZMf/cwApg55Vj40ZgcXmEotg21KWbt+JRl+PNmPm3ObrHbB1TTMlM/LdgeePikrrSZlPVeYIY+e1thrHXQDKahrTcM0WrScEDA0PqgqBYNWwe8niS/YB5Nh5xtVt/3hPzcqdremQVDp31wyiSQSFEaviZpfQAtqqwAsHh8LEmIcmGhfOvORc3zn/j6LGMXF0eInZyQvrIiyr1XzoDSSiZDfrYXAI18WxpKwEmzI3uI/0pijm9UYsLI/ruUX4ckRkeqesJ6WR+O6SVs6qrwhfekSRo9BSXV74K/275Ts35kkfvyB7pNA=="
   },
+     
+   // Agente A. (crucipuzzle: medi-11)
+  {
+    id: "aee2ec12f04696e01466d06e2d69b7e1d6153d3bb562e3d2e0a12332173cd3a2",
+    sale: "AhrOPv4dXrLVG9AovVb3Mw==",
+    iv: "ueCEkAh92X020Uq0",
+    dati: "4UaBJhiQ58kwdv6xKwl2va5UJgstH5/g03AtQyGs+rdQeQVPJOmz93bc4F/aSEbDA7AnRsy5YzBXMjlhR5fu9AXVoDQnRoElrY4HlQOO9zD4tzsY2o5/ro3xE7Jf6S4isNhT/RQOmwxjTrs+uXM+yyxHlUvnZ6uu17OQpiwvalmFH5M8DFDFWzQUpA96VmD8ytYcIKHoePFsaOFhnMBNH5HS1FoqTnF4pPqL7XGVVSiY8IpUX3xFJsZcZyb2l6T1ZSz5fTHHrbDRO/NfzFyOJsY8dKxg34lD3I0azV4DTq/2Wnx3x+sPmQd6aJo0X2QbvfNvkpwSXjUPfg=="
+  },
+
 
 ];
