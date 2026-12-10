@@ -55,5 +55,29 @@ var UTENTI = [
     dati: "4UaBJhiQ58kwdv6xKwl2va5UJgstH5/g03AtQyGs+rdQeQVPJOmz93bc4F/aSEbDA7AnRsy5YzBXMjlhR5fu9AXVoDQnRoElrY4HlQOO9zD4tzsY2o5/ro3xE7Jf6S4isNhT/RQOmwxjTrs+uXM+yyxHlUvnZ6uu17OQpiwvalmFH5M8DFDFWzQUpA96VmD8ytYcIKHoePFsaOFhnMBNH5HS1FoqTnF4pPqL7XGVVSiY8IpUX3xFJsZcZyb2l6T1ZSz5fTHHrbDRO/NfzFyOJsY8dKxg34lD3I0azV4DTq/2Wnx3x+sPmQd6aJo0X2QbvfNvkpwSXjUPfg=="
   },
 
+     // Agente N. (crucipuzzle: difficili-11)
+  {
+    id: "ca60c615167b1be0214056d1b1e9af99380b74acab39af3f3a6b10c528429db2",
+    sale: "I0dGf7YA6Vn+ybgtjpxZFw==",
+    iv: "ZpDbU1wIOd913Rvb",
+    dati: "pGOjlMa9ALm+v+x/9sYnUEQLL0TwL2Xn8dW/ssmoHaLxajUiUkoDf+ENp7L/svxF08PEEePEco/eMI3527hwaR3LeAHcHtDfZx9URf0nt3bmYXnRHksS82XtPJmd64qxgi15g0HNb/6q5xuSt9XipRIbTcOw5ltueRSPlBqfb+iQm6RYKL/+wqECm8+UeT1cGjonGjDypEQ9bvBVpDWeBsD113jV09o4KyoUoxLR2c2EduzNtUgYqP5BCeghGG366IhXniFBd91O1N/g1KvsnDYsd8L50r4CRCYHN9o+C8uLAXzv5BUWFxANq+gk3TqnYN+pO7emiOqOa41GXAk="
+  },
+
+     // Agente M. (crucipuzzle: difficili-10)
+  {
+    id: "8151f53af70e167733a46538d5fbd58466d86a480369ae027d934c1dc8ff7b1b",
+    sale: "Yfr4o2rWUMGZHRhQbRT8hA==",
+    iv: "wSdPQE0goQtYWd0U",
+    dati: "8wulgWmIt5u6sJ0KEQwWttJmOAATHyyGsk5ZS/PjL1Qzq3vIKM5mxsiVdivPcvGEfbFKeOQRFZRHAUUEO1gAENcSkS4d0C4gg9aRhcBSOqQ+mgb2r2oq3VQecNE2xeCe61RgNwqgRBnAPIVqCxXL5tvLWHy6oPaAmAJjb4YL4aca8PZ9NL2SResfBASZnUot1YX44g8Trs0Z1LhjGAlZ1ZgJTwFkMyXbcZiZ9vLcGfNhf91r9T55+N3C8KyQsH1VoL8RqxnygYXK0F6I6JdTBJQgv2lgNGHtfAt/PnA/Z9IKy+9MfRr7DQWzCNsOTWse5ZuSBOKgbfbAOfmR"
+  },
+
+     // Agente Y. (crucipuzzle: difficili-9)
+  {
+    id: "97abc0888e3cb9521e602fdad6a68dab6502b48fdce8482349741f7e7a8f1413",
+    sale: "27YSn9Eb6kp3TeeiYgTZOg==",
+    iv: "Ye/uno8ZvtA7PXKY",
+    dati: "+GRDOH+pfR1d0iEKMwkiqmODm7L8Q77yDo6V/1WN0bV4UgFYZDj/jhNlB8cHe83halNgAxMQWbu4e2fKuNXC8casbYtu3qbijNHGJS82OjGk9NrPjtkGSxP6uNTUPTcQ1uwkAGkcWSdsa8TcmNVE8424mQDb44yrjDVvUdnAlYY9qqo4rwNaIH/nbKhif5px75H5qT6HPW+OSaNV++PIxPvAjJ/5xJUuwBxw5hpwXnfZCOKzVW2PIMQ9oD/DbaCDE8QqZu/L2ZjwTJ+Y+Zd0EL3w3mQGC6a0lBz6E52OSI4VScdd/c/0g+CeLfd0zpJ6Sy1MqH4dsDktSCA="
+  },
+
 
 ];
