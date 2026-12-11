@@ -79,5 +79,14 @@ var UTENTI = [
     dati: "+GRDOH+pfR1d0iEKMwkiqmODm7L8Q77yDo6V/1WN0bV4UgFYZDj/jhNlB8cHe83halNgAxMQWbu4e2fKuNXC8casbYtu3qbijNHGJS82OjGk9NrPjtkGSxP6uNTUPTcQ1uwkAGkcWSdsa8TcmNVE8424mQDb44yrjDVvUdnAlYY9qqo4rwNaIH/nbKhif5px75H5qT6HPW+OSaNV++PIxPvAjJ/5xJUuwBxw5hpwXnfZCOKzVW2PIMQ9oD/DbaCDE8QqZu/L2ZjwTJ+Y+Zd0EL3w3mQGC6a0lBz6E52OSI4VScdd/c/0g+CeLfd0zpJ6Sy1MqH4dsDktSCA="
   },
 
+     // Agente E. (crucipuzzle: difficili-1)
+  {
+    id: "bc860967a24072f04ea03cda728a37e3ae69b0bd7173dc5ef704f48a39b6e14e",
+    sale: "D5a+540KW5J7mRsgkjb/qQ==",
+    iv: "IzsCqMW496MQkpWl",
+    dati: "p3wUZ1YJSpHSxiX0v5RZsBONa+V8qKTM250SJF51yzvHMip5wdw6bqbi9ZGmYlGrGkkgGL1ZxcJF3J8oRZKdQscvXvqYEPIH14cYlsCcex0TJeRzULtvd9o5v9s9s0Zw3Evbp0/NppLOiuOLYFkDJlf8RJKC43gqP+OHaDmrn3amXir8DQ5wS2caoUZIqZWAYif/Q4csJkxURoLBjsvFBvT3NKCtKTn6ADYjHAuqkmALd8rfU2MuYO9mR2B5hqJeLrosLlAklSmhikVedfNDQgWuFrkNSxzf+ycTKIgm55jcTX5y0a7srWfQBYFkgczJjP1FvTRLLSzKlrw="
+  },
+
+
 
 ];
