@@ -309,7 +309,6 @@
 
     <div class="timbro">TOP SECRET</div>
 
-    <p class="agenzia">AGENZIA · SERVIZIO SEGRETO</p>
     <h1><span id="titolo"></span><span class="cursore">&nbsp;</span></h1>
 
     <section class="countdown" id="countdown" aria-live="polite">
@@ -319,14 +318,8 @@
       <div class="unita"><span class="numero" id="secondi">00</span><span class="etichetta">SECONDI</span></div>
     </section>
 
-    <div class="iniziata" id="iniziata">&gt;&gt; LA MISSIONE È INIZIATA &lt;&lt;</div>
-
     <p class="data-evento" id="dataEvento"></p>
     <p class="stato" id="stato"></p>
-
-    <div class="zona-bottone">
-      <a class="bottone" href="accesso.html">Accesso</a>
-    </div>
   </main>
 
   <footer>Questo messaggio si autodistruggerà al termine del conto alla rovescia</footer>
@@ -366,14 +359,9 @@
     var opzioni = { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" };
     elData.textContent = "";
   }
-
+  
   // Messaggi di stato che cambiano
-  var messaggi = [
-    "> Connessione al Quartier Generale... OK",
-    "> Decrittazione del fascicolo in corso...",
-    "> Microfilm Zeta: posizione sconosciuta",
-    "> In attesa dell'ordine di partenza..."
-  ];
+  var messaggi = [];
   var indiceMsg = 0;
   function cambiaStato() {
     document.getElementById("stato").textContent = messaggi[indiceMsg];
