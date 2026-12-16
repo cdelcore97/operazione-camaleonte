@@ -39,131 +39,116 @@ var UTENTI = [
     dati: "xDXv8qq+r82yZv/0MTCmbntmRDRTYC6Pep0u/1n5Js5yQ3quLowDlQvBcY3HiDOabeBm6SAeA4Rlvi/mtffRXVA6Ljqh+9XBnpseTmXooBQXxvYRwbv2fJVi/lTbZk7wRQC2yk1klXIbb9qtIwUm8Hf1oAJkbuoMKhX+TQ3jIFR3I+F1klFVq5cK2jdxsCNJ40Ak9VUFXOaEmbONwrHxQ9pt1V/f3Aj9L6kmRr/aW+hJy5UbVjAYxQy3Nczjb9UCWseQ7BfsseSi8RtoKji+XxPvSKBJRB3ab9yVgs7yB9pxXcUfSQPeDvDKEwt+fqp0dGJ+oDrD90EU3Nx9MqNMFk6D"
   },
 
-  // Agente A. (crucipuzzle: difficili-12)
-  {
-    id: "dd28ced600637b15b2d19c0b63d39e03996be7ac856c43b60865fa4d4c2f49f4",
-    sale: "Q+WV1/g0uCddRe7frWUsrw==",
-    iv: "bVBSx5381gSjXWwS",
-    dati: "iSFchygQY7Pg3Xi04NklBVUK/H0PGiPZMf/cwApg55Vj40ZgcXmEotg21KWbt+JRl+PNmPm3ObrHbB1TTMlM/LdgeePikrrSZlPVeYIY+e1thrHXQDKahrTcM0WrScEDA0PqgqBYNWwe8niS/YB5Nh5xtVt/3hPzcqdremQVDp31wyiSQSFEaviZpfQAtqqwAsHh8LEmIcmGhfOvORc3zn/j6LGMXF0eInZyQvrIiyr1XzoDSSiZDfrYXAI18WxpKwEmzI3uI/0pijm9UYsLI/ruUX4ckRkeqesJ6WR+O6SVs6qrwhfekSRo9BSXV74K/275Ts35kkfvyB7pNA=="
-  },
-     
-   // Agente A. (crucipuzzle: medi-11)
-  {
-    id: "aee2ec12f04696e01466d06e2d69b7e1d6153d3bb562e3d2e0a12332173cd3a2",
-    sale: "AhrOPv4dXrLVG9AovVb3Mw==",
-    iv: "ueCEkAh92X020Uq0",
-    dati: "4UaBJhiQ58kwdv6xKwl2va5UJgstH5/g03AtQyGs+rdQeQVPJOmz93bc4F/aSEbDA7AnRsy5YzBXMjlhR5fu9AXVoDQnRoElrY4HlQOO9zD4tzsY2o5/ro3xE7Jf6S4isNhT/RQOmwxjTrs+uXM+yyxHlUvnZ6uu17OQpiwvalmFH5M8DFDFWzQUpA96VmD8ytYcIKHoePFsaOFhnMBNH5HS1FoqTnF4pPqL7XGVVSiY8IpUX3xFJsZcZyb2l6T1ZSz5fTHHrbDRO/NfzFyOJsY8dKxg34lD3I0azV4DTq/2Wnx3x+sPmQd6aJo0X2QbvfNvkpwSXjUPfg=="
-  },
+// Nikolaj Benedetto – n.benedetto (crucipuzzle: difficili-1)
+{
+  id: "ca60c615167b1be0214056d1b1e9af99380b74acab39af3f3a6b10c528429db2",
+  sale: "jEse5DTo88C6JeNwlYJ71Q==",
+  iv: "pTLqn5XbSeBhFy6L",
+  dati: "R2ENuxjRWNJOWwi4VXaANrpsk+tDDwTTstTCmjceEgJgNbddYXvaZZuN1MgAyTy+RpcJiGTu1FC4qbpE8Vyn9gWGun+b/CzRUHXtKA5VVC56y4knthcB4jlX+UQpJeokLEAGe7Xubvu8LOXxkttznqZXKPoTY0n7x2yD637RIy3T7+w13JQUHjP5aPdMFIu3AzGDtRyf99qbqXl1qKjphlJ3i7qFAA3K4jwS+yPdsaiND4rou29unUThBpf6fZG7FvPpPwicSjJJ+2R/5hxPufqbmZl1VGxpvFEn7YZD9fM8+bEYyDE5rJoFLKmMXTWPPV8mZg6ZyQY/b53iMJrjohTctqR8+cyHH+4Rkk6tm4GYYS/KYF32Fs6pemzJSB0uVXdEGBpXJ8KAvDvGroVTj0c="
+},
 
-     // Agente N. (crucipuzzle: difficili-11)
-  {
-    id: "ca60c615167b1be0214056d1b1e9af99380b74acab39af3f3a6b10c528429db2",
-    sale: "I0dGf7YA6Vn+ybgtjpxZFw==",
-    iv: "ZpDbU1wIOd913Rvb",
-    dati: "pGOjlMa9ALm+v+x/9sYnUEQLL0TwL2Xn8dW/ssmoHaLxajUiUkoDf+ENp7L/svxF08PEEePEco/eMI3527hwaR3LeAHcHtDfZx9URf0nt3bmYXnRHksS82XtPJmd64qxgi15g0HNb/6q5xuSt9XipRIbTcOw5ltueRSPlBqfb+iQm6RYKL/+wqECm8+UeT1cGjonGjDypEQ9bvBVpDWeBsD113jV09o4KyoUoxLR2c2EduzNtUgYqP5BCeghGG366IhXniFBd91O1N/g1KvsnDYsd8L50r4CRCYHN9o+C8uLAXzv5BUWFxANq+gk3TqnYN+pO7emiOqOa41GXAk="
-  },
+// Yousef Bouhnik – y.bouhnik (crucipuzzle: difficili-2)
+{
+  id: "97abc0888e3cb9521e602fdad6a68dab6502b48fdce8482349741f7e7a8f1413",
+  sale: "M2wppKW/Vju+re+VX4HlZw==",
+  iv: "FvqoQQUJIzcoZUye",
+  dati: "F1T174sG3mFBHGAEW/eZTZSprc4fW4Lxamo0amSUPnWOA9B109du+3tAaSxmA5y/TtoaGix7efRDc+zKAEiZzt3hgppLOejzX38T6hD0ehvlLv3sFX8DHV/vvflweufDcVD0Ggif8zs0WG0QwhVVLNMnDvPCB48iGl6GD8t+X4VB4GJ+I7rES2X1JT/nn7dKUN7T3wvFTsXqL5IuVw3Y8tnci7Rz16mZ3zPHYEtcVbYg3jLWgNYttlO7FBLxg19/eCa8AQ3YKvysyPHowPQXBABVGV+ugGPOQYRFFrzZXhmSie75wtU46NSfkAppi1SMD53v3C2O3Udyifq4EnpuNJ+W12f3srBHicOsJmoJBEpwFE+QHLLjAMl5oYLB9Y9oRqop4kVKuCvlAGYj"
+},
 
-     // Agente M. (crucipuzzle: difficili-10)
-  {
-    id: "8151f53af70e167733a46538d5fbd58466d86a480369ae027d934c1dc8ff7b1b",
-    sale: "Yfr4o2rWUMGZHRhQbRT8hA==",
-    iv: "wSdPQE0goQtYWd0U",
-    dati: "8wulgWmIt5u6sJ0KEQwWttJmOAATHyyGsk5ZS/PjL1Qzq3vIKM5mxsiVdivPcvGEfbFKeOQRFZRHAUUEO1gAENcSkS4d0C4gg9aRhcBSOqQ+mgb2r2oq3VQecNE2xeCe61RgNwqgRBnAPIVqCxXL5tvLWHy6oPaAmAJjb4YL4aca8PZ9NL2SResfBASZnUot1YX44g8Trs0Z1LhjGAlZ1ZgJTwFkMyXbcZiZ9vLcGfNhf91r9T55+N3C8KyQsH1VoL8RqxnygYXK0F6I6JdTBJQgv2lgNGHtfAt/PnA/Z9IKy+9MfRr7DQWzCNsOTWse5ZuSBOKgbfbAOfmR"
-  },
+// Aurora Bruno – a.bruno (crucipuzzle: difficili-3)
+{
+  id: "dd28ced600637b15b2d19c0b63d39e03996be7ac856c43b60865fa4d4c2f49f4",
+  sale: "EOc45fUCdQb21xj6GTvBNQ==",
+  iv: "mL8XyMQafKh9XLCX",
+  dati: "7El0jz2TqD/PfBOCevIYbDfiKwQAGr31nKk/TFnHmhA0CFptlmQmy06ImlCVlcQoKc1GSXgA3WED1HccxkBDY23TNtAAPQuCP8AcZygrzIkwV9qTMmUYaWJfm6TyyJsQ94glqmRNKPedAcvtMBy82DYnd7Ka11o7uKGmWbmdMzVgQl/Bt5C+zVKOvyv5/1Rx4p2Ic0VZ8PFOsBZe1SFLGhqhsPx9E0jg81YRZmX5jbKu5xYhR9HNyyNdXZNoPiv0/lmrK672uZEAVOPUQ4LkFQX6G7OOtFxNGYt/reZDNuJPVONffqRcnyMCd4FeYhyHVu8/kP0e/eD14v+TSkXVOCNu3wntFOaHjW1YC1clo8tncw5dshBCTGv6LFkXWF8O/rJQam+LJII="
+},
 
-     // Agente Y. (crucipuzzle: difficili-9)
-  {
-    id: "97abc0888e3cb9521e602fdad6a68dab6502b48fdce8482349741f7e7a8f1413",
-    sale: "27YSn9Eb6kp3TeeiYgTZOg==",
-    iv: "Ye/uno8ZvtA7PXKY",
-    dati: "+GRDOH+pfR1d0iEKMwkiqmODm7L8Q77yDo6V/1WN0bV4UgFYZDj/jhNlB8cHe83halNgAxMQWbu4e2fKuNXC8casbYtu3qbijNHGJS82OjGk9NrPjtkGSxP6uNTUPTcQ1uwkAGkcWSdsa8TcmNVE8424mQDb44yrjDVvUdnAlYY9qqo4rwNaIH/nbKhif5px75H5qT6HPW+OSaNV++PIxPvAjJ/5xJUuwBxw5hpwXnfZCOKzVW2PIMQ9oD/DbaCDE8QqZu/L2ZjwTJ+Y+Zd0EL3w3mQGC6a0lBz6E52OSI4VScdd/c/0g+CeLfd0zpJ6Sy1MqH4dsDktSCA="
-  },
+// Kevin Capuano – k.capuano (crucipuzzle: medi-9)
+{
+  id: "c26879f33ef7a56fbdb2fc8d8c8e2122518be732a19ea6ca7a02d57389b4f5fb",
+  sale: "Vo4F0Q90pONUXH9JwqMtVQ==",
+  iv: "3+fJRh5ow15/RN8q",
+  dati: "mk4A0wudHR4kvLNpr5hWpSsN+oL0zTqLdj/8lYLCpNA73j9tmg2JhhH5FeSovVg6ZsdmaAL31RUZrBr5xcYE0EyI6XRiUsRGA6QSv0+h0CWjMjBHaWv79JoKK1tHJ27EmG4aLc+erTXZK4vEF277CZHL7D75SnlW2eArQnxxzLm1I8EecS9iboBeb8n7ssn0K4j2S33OW0si98XfKKsFTQGbBZBc+psqS08kjtz+lw9Izryz1otIuXoDWA5HjTOyrAjrmQ+w4zcZtTLmQ+cAUTCHapI5qLw5P3UMdVhmqKcETxqJK1SNrqCQeNKigY/W6Mr8kyEg6pwHICAj0TWZepIa5uwOt7DAoMIWic/YpZZhfK8ZtttHSAkayXne0ffYpxgVmAA7"
+},
 
-     // Agente E. (crucipuzzle: difficili-1)
-  {
-    id: "bc860967a24072f04ea03cda728a37e3ae69b0bd7173dc5ef704f48a39b6e14e",
-    sale: "D5a+540KW5J7mRsgkjb/qQ==",
-    iv: "IzsCqMW496MQkpWl",
-    dati: "p3wUZ1YJSpHSxiX0v5RZsBONa+V8qKTM250SJF51yzvHMip5wdw6bqbi9ZGmYlGrGkkgGL1ZxcJF3J8oRZKdQscvXvqYEPIH14cYlsCcex0TJeRzULtvd9o5v9s9s0Zw3Evbp0/NppLOiuOLYFkDJlf8RJKC43gqP+OHaDmrn3amXir8DQ5wS2caoUZIqZWAYif/Q4csJkxURoLBjsvFBvT3NKCtKTn6ADYjHAuqkmALd8rfU2MuYO9mR2B5hqJeLrosLlAklSmhikVedfNDQgWuFrkNSxzf+ycTKIgm55jcTX5y0a7srWfQBYFkgczJjP1FvTRLLSzKlrw="
-  },
-   
-     // Agente K. (crucipuzzle: medi-9)
-  {
-    id: "c26879f33ef7a56fbdb2fc8d8c8e2122518be732a19ea6ca7a02d57389b4f5fb",
-    sale: "xWKGNNKh530hbDwriDngPw==",
-    iv: "odQujUbmtFvXjUK2",
-    dati: "IoBzLwccWhuQ6TvpNGXdY+d/TlqqJWYszTXA2rxOFa9F7fTv9fOPlzr6IWCHgC98MU18+EztBqrGnQ5/SYeE2P6Z/XP3eFooALuWm1RlVdbuX8kwLnmk+nAMriBw1hWBIl4QOokFvKbj/fjSq1dVtimukqWUF692pqZzoBHUbL8wMsV2N57X8mizSorYe9/vw9m2DoCpTBDHCSlKB7EKGcsC5SfK3sGzqcrl67xOIxFq+WaXYXwsf4QhQRf9Do4bqW/zZsE5/WmeDfoTrRzrEjWMjw5SAsUbTy+I2mSVhyS9dtUELo9hoN9wPD8FU/WHH0kRWEaymsM="
-  },
-  
-  // Agente B. (crucipuzzle: difficili-8)
-  {
-    id: "0ef19e484cb3c4f4f9de78f44fb5a1b97a37daf75221d1eb3c8a2098ae45fcdb",
-    sale: "Dj13YtPNNFYavHc77QZlkw==",
-    iv: "7N7cbrqurOHSGJ14",
-    dati: "E0ByxYnbfHv1bEAivA5MI31IYmw15T7dC2tpObB0uz3atPMr+Zao1pDBaTBt9dBLlreb02sdU/gXnANb6Uhm7ytk2dkjsZzka5VKWhvAkH0UWOKVDDGP2tewZnlu8TV6rYjcCDKHmXdLZdHFZmyKjlAMo57ObZG3qWlS9Y8p8V3l+G5ejzu8I55FWWGYsIKPcsBG/m4IjYaYplVAu5MGbP6Fe1H5ZAuLPtsCyuAk1sgMuaa/VPqHJuYiSpwjb2/uniS9xXzr0Uu3cvfVcKQHKO7RhXTyBFuomzEPoVdCfPivcfFe4zLQlIHanSGlHMWf/1wtnCwYz2BUUkCC"
-  },
+// Beatrice Ada Carone – b.carone (crucipuzzle: difficili-4)
+{
+  id: "0ef19e484cb3c4f4f9de78f44fb5a1b97a37daf75221d1eb3c8a2098ae45fcdb",
+  sale: "bGtFahDth7LA4qUKSsWovA==",
+  iv: "p/mBa+X/m2klrmDm",
+  dati: "Pdd6RGXnbjnjCjHJCGEx2xi14ubzN+FMSd++X2qbJf7pAD7sxNLNi7PsIoLP6GqB+kRiLoHL1jGVsvYWmFWY8t4SHAPX9XC97pNIKYGRri4KLvuqUKEjAzZhe+xUCRBgBghLQPU4x3FhHYxISmBrVlyZAXALecxf1lgZp5hsuAwehq4lG4lCdI35/LTo0CUc7upHZDGVq6E1g1FByURQCD8Rdw9Eyo/Z6z3Hf2aXgdKssQGdOCwahK070wRsbuWUMFhLDaUdnUx+yfhmG6u6IntEWciiIDpHKvDuj9bjCFA6m6d+0t8h7qYueN2Sl8I5Cr2FtTSDTynsL3Ao9HA2FzH5stV7pxmYSVCHQxzCKP+hHemFm+mf5DGe92UnprmGn3kw9p51v2QVyqOBMD8LHQ=="
+},
 
-  // Agente G. (crucipuzzle: difficili-7)
-  {
-    id: "bf987b284c40efc5a40a4d46673fa1b6640e5796b5ead898524b08d134886745",
-    sale: "cVTZJ4TpKSuUgeYOHtEHbA==",
-    iv: "nlAn5YUoB4R8s+x7",
-    dati: "ZnJZlW2lvQ0Rddcuu6Lf4zxSzmuKJqPPKaWIQSds0OtPyWmYfqmi4vanCEgrhWu26NcnNwQzCCALWTtMSQDdbxIEDEeAFmqkYOLDi7o2bN5nYU6X5GOhClER8vuxVGcYwntEnfyL2FNjzKTXKucWSpLFx1vCs+2vWIP2vUz2g+YgaLRMYDKOyzdAJDnffnIuxjGBNDjw2wjdJyO+7lWnnFHtP4Os9ePMkKuLVjN/rgXd9PKxAI391BVN5s6ou6WPDDHz7rCwzrQHEy7FYgQ6X19QkogokeQf4d8C9rQOfjS2msPcNC/QxBMhH/jQLaqR2faBbiG+QXYArZ/t"
-  },
+// Greta Emanuela Carone – g.carone (crucipuzzle: difficili-5)
+{
+  id: "bf987b284c40efc5a40a4d46673fa1b6640e5796b5ead898524b08d134886745",
+  sale: "HYZUq+jCBFli+lqY28zElw==",
+  iv: "QeKZnRU8LlqN6d9G",
+  dati: "bWn37b9gXaXA3XQ8oi+sPau4AHjrOkQFHTq/pzUvlYYtEjVQIH0gKMofmxDf0gBkrChefZNm1v7N4F/aBvPLHeYKxFexrUEJ2MIllTGXd9VwF4Y7WxB5TYNwUNLpFY8mklUQO8Xv1LpObvwVJSN8YEzo7CZOCBFEFwSVhN3aa/wxxp+AOdSx+xo3c0d6P0RCpoFXW6kimABon/Sy/waC9YYnzjytF/3pCrH9Lb5eJlcCAPufaVgI8Qis1rw7XBNwzEy5BqZHMsMIXkncfigL5L6SnRx7YrHgZCyd48fl/pc1LyENGFQhTVdF7ef2n0/ph4/YwxRoQnHMCao/AlCLS6yNCpLnC43WXBAT5t3Wa3ehdNiWp78/f++JauttspEtsUFVNbN6LZKL5WT/8Vwq1/oQ"
+},
 
-    // Agente A. (crucipuzzle: difficili-6)
-  {
-    id: "251dd6e812b0089f8ea44b7dc01711c79dd6b1e2e492e4176ad8e0e374e18514",
-    sale: "WZpDVMWEuiRUzONQ1WpnSA==",
-    iv: "N7RGYG4qqDs4RpPX",
-    dati: "3gmk/BqZFc97H0pMnX0xnH4Nb9YysqS+Noiv6uQo2OiZAzZBjae4nzmcMCUWgBvM16HnJBAkLEv04knozkH1gGG+1xbnbTWiBw2kowXSwM5SpHGf5IsdcBOOao6FH7sIZzX860jxyBKQBoIcWHNdbTqJdO/gbIQqyNA9FUyjrv/2Fc7sg1r1R80dgPYmxLEhZ0j9abyHVfqtNYjFS6yLrHMnLlzL43F9k/gsFGXM9rLZN3Dagl9x+nIsumNN0+fklZ2zZ89sUXYTFZhGTTai8ZLGccX5J68g0GXOGz42UdYkc82DIKFGxYIZOEv7+Hu2g788gRBnUxm4i0Fc8A=="
-  },
+// Mattia Catania – m.catania (crucipuzzle: difficili-6)
+{
+  id: "8151f53af70e167733a46538d5fbd58466d86a480369ae027d934c1dc8ff7b1b",
+  sale: "jnGbhg2zB6IvG47Kmt2g7Q==",
+  iv: "BX6TNXdW4cFk+jxx",
+  dati: "KY4M8FiuZ7szxlnwVlanGS++TGiXf6MgahVyFJO8oIjhtnMgYa2U8Q5PVtvAPVZsNSyKcsgejSvp2OWzR7aWtH9m7vWB2j5BDYpnegCXbOVDaxy01xh/bXvvdFNoBJgC4fYVyRJmSEJ/pfTznNJt0HedT6FufyamEChFmcBUZkG3oUBmKuUFLc5IM/iE930yuZ4V6AQXO/LefXyrzdGYh0g5IUVEDfWTUEk8fYc4+z6jfqshRsccHW8zAr/s5gQmhXnrH5q0W5u+KzCuxu838owkWPRCvtY32bQKHA2JgFdL5GVsgR1cVzi1eCpIF24jdLLbRSPGEn2QN+gyk5j9DStm/7Jz83u3NXz8SrjogTnaRbuOcaXtD37+xRX3rWExGlq9ovp/FWjMM8Pd"
+},
 
-    // Agente B. (crucipuzzle: medi-5)
-  {
-    id: "871a9bcee423a3b71e365dba57d780b011fca563fdec9ce7243f3e247b67c42f",
-    sale: "fgzqNpPBct06MRn836E4DQ==",
-    iv: "/iNov0duHjfPHQaa",
-    dati: "7bkePDT3nSkdru6jz8HA33Dh5dDnpTJ0SjsJi0iSlaXCdziA6BveMm7Vvpp5ZpXgVQLiRmQxo8oLyMmYiRv+CHIuPLxpPeSL7gAlBfsR3Ls2+kFLieGO+9KXNS/fkrUwdmqVMD67L/pnNrfmR9AW6ySCu9OLBr8p/ahp2j/rklTEMVqL3+U6EtDSRdBnHSW4KOLGIWaDwaBFR0LEhU4RLsgAKZxWRxa85N5mSJk+7X8lgCaW+zroXUL/LLHlLPjBno8iCxEI8hm7HCvwQ07ACUDIn2xnWmusKq1sCgLqurfBRPKHHONWUoaoKOBpfpHAXesMCUXEeg=="
-  },
+// Alessia Maria De Palma – a.depalma (crucipuzzle: difficili-7)
+{
+  id: "251dd6e812b0089f8ea44b7dc01711c79dd6b1e2e492e4176ad8e0e374e18514",
+  sale: "YECRjTFymxacksjFUNW+FQ==",
+  iv: "KHwZXlg872hEI3Fm",
+  dati: "UtD46CUzsoWUvMuBK9TN4Cw/0MEawF4Gibp8/kTWAB02ktJYirdv2CefMS+LzKPm/68V0PD6eWMeE1unTaZIVq5PFk1VDd0ZvsHlbtsMzMasLiBlHIQns1JdW4AlccKCPUATQ576Xa77tj1PHFqlCHpvvbtMTWIEinRWJ1EhW74vRa2N8mXX4mSK3NcQ7H03Z2XUzBcaWirmUhPHfm6SSDgpwbnT2Sv5tuNT+vvoxju1rurzkOPYM9bMc7+oluJxK61BI4UHkSSlGS1W2D/kkdUmmD4BxXJG3qfZadLrLveEcYExzclqu+Mry7ErSB9P6oPTLF6SjRk+MzKkhHDmKzmPYPHQJxskAv5wC/LjB1DZVMYAFo48PGKXCJJkMcE1W99Z45qGU8f0r23qrQmF2tPrRY4="
+},
 
-    // Agente F. (crucipuzzle: difficili-5)
-  {
-    id: "8b4dfef7b801f161b11ecf2cc1967922ec84f8433a8bca1ac37d68efef409794",
-    sale: "f6/g1OuMq4hYlri1bH8Cng==",
-    iv: "cZhExe55bmnQhf8m",
-    dati: "hvPBTXfEYWbW3wWaKaBEA42bRu1b4YotEB8JPuRRvSafCb+QAbo2wsGh91hjNIsyFywLVwn43Ko/AwXZxZOCZ/mkFLyZx5eCD0yM9iRlrUVZ4mADbaEW1GYMnKrj1ESo3FM/hiUoSJazg6LzwSBXj5fYIFirFOxC9cuR8+BQLU9TM0rnRm5h3rNc7G1zFI8Mbp/2orSoH1hIn7o14u71N7TAIJBMDgEq8HQw4ni6OuEWw+JPoK6/xowkvza2vbNh25EXHgWLA6HDCOhrPCO9bjHvPP0cntYD6k8jYzXjXmNH7LACLXVnGLns1akVnGBGf8l4TBHoPDGlBFaSclo="
-  },
+// Benedetta De Vivo – b.devivo (crucipuzzle: medi-5)
+{
+  id: "871a9bcee423a3b71e365dba57d780b011fca563fdec9ce7243f3e247b67c42f",
+  sale: "pcQy9v2oEwiscLJfwiAevA==",
+  iv: "muyik19n7mZYHUgS",
+  dati: "eJRDodVIl/W6UPKKpK4NDIKhIIGgEPxr2PHGCVzshjc7f31GnqS7Du71WWBjsFjxtoJzzemc+GHcWilojvyYY/z7QX6Xxv3kR4e2zfrxeog0Plemc1IJdxuCymAs89MDee3gDfshgEJp1Uwc04o02932st1NMU7Ap3Kh247j9E5fWkODC+6gabAEbA/i39ZI3U275DMUgqdIk1lSGeTdonNK0WwB0YN533vRUQqYTt0OBp6L9jTHQOxSm7Sr4Ro8c8PxpUiI3wOh+eVZVCNlYDho0Ku8ZMWQ8W/ATqw31k8Vh4BlRO6MFBFc9mW99neoxUTpsT17CyEbZqsYSfys7i2I6VOOhY1ittlGpX6ww1SrTGrvzaYussKzqAIbJJrhcKrLz0bvLcuK"
+},
 
-    // Agente L. (crucipuzzle: difficili-4)
-  {
-    id: "b908e28a003eac528f3bbe6b4447a14dc7456a430f96d4272a8c8324a19da4e2",
-    sale: "umWhD3fGzskfLvxPSI2GtQ==",
-    iv: "4Fjg1Vuj/nKuzRPW",
-    dati: "fjWqAX+TjRm5OlOWf69ysUZsSY92f3FU2lUNovokD4nMTE8jCmXE+aTj2bizKltAI3TiKBjr3/YpxgnAB+U4mPe2kO7itsbvqtJ1YTqU9UK+QpmxueaEsr9jRlEOuMdbuw7MNWvIyS1czMJ600HT7IIlisYER8Bwcogc/OTsl7ab7kFx12sPO0mFE7wxzzp2y1xfuvUr6UeGa69mmcplH26UmQV48e8GiGeagdmM3PVicbIdWqKLuJ7jVU0dzv0eticCY+ME2imFiPOXi76ct3uFDrlBRlwbIjORYw88WJH4CLfsc0V7zzKg1aS6nib/cK33oxCN76sVBgge8SA="
-  },
+// Federico Saverio Gonnella – f.gonnella (crucipuzzle: difficili-8)
+{
+  id: "8b4dfef7b801f161b11ecf2cc1967922ec84f8433a8bca1ac37d68efef409794",
+  sale: "fO476+n3DgqnCkQWtRnfpg==",
+  iv: "OLp6HTKH4a6gbzmh",
+  dati: "elm36gr7oTCv4RsIkF4/BBeW76j1kg9pohqMwMEF9mgfK5uNa/w+xvQOUhuLMK0KBAi8oKFdgP0vh5Y6wmaFx40EAJIu9ZXzDqDCYj4KHDYcOIVHYBc/XXvI3WLTX1FgG1mOKdlmSKPlJimjpc/1pi9RYu1cn/zEZwpXps+2t1ZaWCzMSBjQqDUxC9NpfdpugwkYvXyQ5/WgxVLCJWt+xj7xdehaCEd8qcWgqUjS3j8HZUB4Vc7CiXxsPPwA+NZ/cFpryn4BLx9Yhuhs9xH5P285z7W34CZdL1x8+Lu0hPVvG7aie07y/0bdft7KKIExdE9yCeJxzQlmEOyVNJc0y7FQ99YwpFYvnppXEWReyCHXrErfzDcDsBcWQhnHQvvFbpDNfWv6ySwtLvC7iC6lb0avAb2cKF7q"
+},
 
-     // Agente D. (crucipuzzle: difficili-3)
-  {
-    id: "15b18b2b16c73dc1342a9da37f68d69fbfd11c60ffd7cbf0868f6bbd4d91e73e",
-    sale: "TevcIcnpD09Bz81/IihO9Q==",
-    iv: "aCf8w5A8F6E7S0i4",
-    dati: "HbkDS0KpG0CgUXONuc57XP3OLyhDdscsV9xv3RRhYCdJKIslPO55d2WpMwk0UdAksesCiC9S1ofyHHyYZ384O1JBqX/pHLE17d/YMnhCR/6XUagIq8WNmGrlHOoBImnjFZemz7IpA07n+43vu/GjsK37jL/xAFDcXaaeY5QqzdgdP7blLCzX+R0mOguZJLQulMZEwyEzQoY5pkvcUz7ByRkxBRdzpp23782K8McNevMc+U45EmbldfIqgSg5LRVmEz2+48TzWWnfKHnOnFASU5TRP+/dTr4o1/9HnaPnFYLq90W3FvfWZgTX/wQ1QCn1vu6YgR7d30aYX8L08TaMGA=="
-  },
+// Lavinia Laforgia – l.laforgia (crucipuzzle: difficili-9)
+{
+  id: "b908e28a003eac528f3bbe6b4447a14dc7456a430f96d4272a8c8324a19da4e2",
+  sale: "UXKgQzsUjIvPr4WPJAwFnw==",
+  iv: "gTvnDHJPIVELN/DL",
+  dati: "eFZHjsiqZ6JEEt7s0L2CTFu5D1I79yrq51SJTXf1xYjsis6l+dvqZ09mkFcLOcRAGlT+Fqmk/+R5nmkZkZIZw7La+c+sKB3oyMrEJ8R+n2oHE2WhtY4LO5thiGCmHE+8Bsl5fugQQtmOsU7ZqCPYbZvGPdtE8t9dgTQcOGxiNXJkkFekuL6a/70ieqhuvM9+lDBpXhcBg6FrE5SDDbdkExvBOet11+J/wjkND5Hi8IuwbzJAJn/AoOOfZgLj1nVJRxIoL1J+BcaDhSY7II0be5auOCxiJIP8vptWCZjf/3WcJrxuGzX2H2MLuKR3RpQ5pZWus1MX+o0yx3LZF6OAdrtOqwKKzuPjmm8Hdg2NIYxIQnRFIaj/X+Hhz0b17YZbKLQG8KjZV0CpIpVUF5Ns"
+},
 
-    // Agente C. (crucipuzzle: difficili-2)
-  {
-    id: "8a601535bb9822fae0986a5be37b2ee8cfc5c6d4e1ee1b9dce8a6c731f7a0a94",
-    sale: "rSVcE7uOfsdo9L0HOV8QjA==",
-    iv: "Iz3VtXbsf6K2am/a",
-    dati: "hzzYiSdYiOHelJHP1v6VUVqXgxCXdot3b7wPRuYWCWspJUJbU/ZKyngVfi4S9mvTbxTyPJSjBJ9PVM1utkr6Eb25nnZz6c7dwlrvApPD2R93whyLCsy+QMSp7ImkQrPImAx3RTYr3HO2xYEVjgf1gucIbtnTdaF4wRnEsOerwt6BNsrJjR7J8UFAm8IcSKZVVq/P9t4sNJBpSgxVfAKTntHs91wSMQMoy1GXLiVywsHHK0qRt0pGfB5lCz924uRCG7FNSQQApqwH3z4SCiFne9Opi0FaeIqmnaSN+XSYIN6qSVaMONEs9z6SUPgdsDat+KsEOlpxdVKdqCvKxA=="
-  },
-  
-    // Agente B. (crucipuzzle: difficili-1)
-  {
-    id: "667308772914d7d93814bc7254ffe880ced51a240302e0b5b27ed34b694540b5",
-    sale: "X501iJD/z6DnIbteWg18WQ==",
-    iv: "5T+M84wnJh1/z5SE",
-    dati: "Vtinjh83SboFWxpXJQ0vj0yUNXuc9BUbnveASInPhrFCYWY4dU2JnC1BAsOwkSaHCOubUmycRZsuzmkc4sLx1mZXMMauABvpUaPFucrZaGjh+/SCQpHt9nGCSOSjyfuYulriztPVpmMzhgWxjHT8gRU25fu9+WY0JecICze/1wPcI2Ovmh5skC95K2BES2mUHIvKoimw+Yb8GLwWG+kTw1k4NLUxM2s0z5giNrgVhf6NdmmaLArZeuwBZLUA1wNWcW7FN9Gl5t6NpfUjTShSo3MUDXKlf1CPXEUS/QKpHuBbFZsMTqcdVZ2wg547yOxo3Vdz28m1xlAiL+A15w=="
-  },
+// Daniele Mastrorosa – d.mastrorosa (crucipuzzle: difficili-10)
+{
+  id: "15b18b2b16c73dc1342a9da37f68d69fbfd11c60ffd7cbf0868f6bbd4d91e73e",
+  sale: "TTd0jjKoS8lo3TzyIrEL+g==",
+  iv: "nWh61JL6FI/eiQxr",
+  dati: "hXwxB5i7GmyXYj6iZJLx+ySaXZSmfXP/4GRvf3FpHo27vON5k4F14OWywCmKHJiCHFSrBfB7bawZADNAsL6Jvd2RXKfuWyzWlBRcvggUo29ZMjQPiILw+bJJQu7MA8DjNs7orebP07ze3iLIDsd1hQlKR1jbPh0Ue/a0AW1uTGSEL5haqFJx6+dfkw5v0o4XPD2BknHCzRsKAvU1XbA7SaZnnWRKTiQ+TqyP992b/6yzOQNtD0lhzMO/89yx77t/l25e09H9OqE6EMHGIbmfpPExWzRuIo16snSij/cyf7W1GzzNkXdNlXbMsdu+rRQ868OirgRVaXdKMjkskG9qdt9k8iq1F8zX2afcZIl2m11lN0OXeekD9yeei8RJaG3ijkux2oVS5vLdNYvXq4ah22jWoMQ="
+},
+
+// Cesare Modugno – c.modugno (crucipuzzle: difficili-11)
+{
+  id: "8a601535bb9822fae0986a5be37b2ee8cfc5c6d4e1ee1b9dce8a6c731f7a0a94",
+  sale: "SwA8VG4FVJp5E3vesFWjSw==",
+  iv: "9ju7sUtPm12R/FxY",
+  dati: "hjWU03yYQIoK9wEr3zyQG94/o+B8HTcMq2oOVDBmF+IsegTajlLDXnI9a7HJToM9cwopljKKAae/65X1gx3ap7S8uEEC4IV3MknVSwpQREaOIAahDOOTP/TmEVj+PkM89Fn1Nznyu+a6gLnxl0Nhi5AfY90l0L62ssx4KBWbaTPrly0v+n/Yc+kZoO2xCpo79Zo3HpWZTPFQVnHzwzQpuM6BmZ6PCPqjT9sJaXXNBEy0BC1cwTLJtk2nnJbyNUGYmybLbjR7G48hEmukdTtyrosT/XKveXH5oi+8WKgD84a0eKZd5IX1chhnBeu1KqD5kEAEv0CTo71gaySXcp48LVgKL8Y7bdjlMFNry6tOGagXG3wK82Twp4nBLeWLB8hfnpwN6rP1uzjU55oKPQ=="
+},
+
+// Benedetta Petroni – b.petroni (crucipuzzle: difficili-12)
+{
+  id: "667308772914d7d93814bc7254ffe880ced51a240302e0b5b27ed34b694540b5",
+  sale: "/e8xOQGGBa7Nj8I0WFRJ/Q==",
+  iv: "Dok3bR7oJnO/1ISm",
+  dati: "Ga+WoBNLXIQEabER81Ezes8URrlB2MGTdsc9NyN6D2blaL0s9t7uEhX5KYUBfjuJ3tnvt/Q/iq9eFNSJVRrhTZJjCoC6piu80lFm3knnIbGy/5kjhxZrgGqSoTVwhL9oYqsT1C9nm+RfzWW/m5np7URC9Y3uGthBFHxlzwvEqhnnmUzTGuZe8wM31E17Ei1qPTjUUiUq8avglX0jg/xY3eVFaX3hQnZ5Z5t0HzWvkjzAsZYRoquNFWXJFhOQDwkdFT34hczOeXcv9pthMAB3advqZYV6RJBjhktgWM+yDrawH4iXO6llNJqmVbNIJFDRNVQtIghA1BVWwREDOJPsr8pdgDa+GnpGDVc2/1BZIGU5YESUnjxs93GurzyUVavCt3FoI0npx7vxljfZE+qG3g=="
+},
+
 ];

@@ -33,8 +33,8 @@ function avviaCrucipuzzle(agente, contenitore) {
     '<div class="riquadro finale" data-k="finale">' +
       '<p>Tutte le parole trovate! Le lettere rimaste libere ora sono <b style="color:var(--rosso)">rosse</b>: ' +
       'leggetele in ordine, da sinistra a destra e dall\'alto in basso, e scoprirete una frase famosa dei film di spionaggio.<br>' +
-      '<b>Quante lettere ha la frase segreta?</b></p>' +
-      '<input type="number" data-k="risposta" min="1" max="99" inputmode="numeric" aria-label="Numero di lettere">' +
+      '<b>Scrivete la frase segreta e imparatela a memoria: vi verrà chiesta!</b></p>' +
+      '<input type="text" data-k="risposta" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Frase segreta">' +
       '<br><button class="bottone" data-k="verifica" type="button">Verifica</button>' +
       '<p class="messaggio-finale" data-k="esito" role="status"></p>' +
     '</div>' +
@@ -129,6 +129,16 @@ function avviaCrucipuzzle(agente, contenitore) {
     (s ? s.celle : [a, b]).forEach(function (x) { celle[x[0]][x[1]].classList.add("errore"); });
     setTimeout(pulisci, 350);
   }
+  // Quando l'ultima parola viene trovata, porta alla casella della frase
+  // (sui telefoni si apre anche la tastiera, perché succede durante il tocco).
+  var eraFinito = null, focusInSospeso = false;
+  function vaiAllaRisposta() {
+    var campo = el("risposta");
+    try { campo.focus({ preventScroll: true }); } catch (e) { campo.focus(); }
+    var scorri = function () { el("finale").scrollIntoView({ behavior: "smooth", block: "center" }); };
+    scorri();
+    setTimeout(scorri, 400); // di nuovo, dopo che la tastiera ha ridotto lo schermo
+  }
   function aggiorna() {
     var coperte = {};
     Object.keys(trovate).forEach(function (p) {
@@ -143,6 +153,8 @@ function avviaCrucipuzzle(agente, contenitore) {
     }
     el("contatore").textContent = "Trovate: " + Object.keys(trovate).length + " / " + dati.parole.length;
     el("finale").classList.toggle("visibile", finito);
+    if (finito && eraFinito === false) { vaiAllaRisposta(); focusInSospeso = true; }
+    eraFinito = finito;
     el("ricomincia").hidden = Object.keys(trovate).length === 0;
     return coperte;
   }
@@ -164,6 +176,14 @@ function avviaCrucipuzzle(agente, contenitore) {
     inizio = x; trascinando = true; mosso = false;
     mostra(x, null);
   });
+  // Alcuni telefoni aprono la tastiera solo alla fine del tocco: si riprova lì.
+  function riprovaFocus() {
+    if (!focusInSospeso) return;
+    focusInSospeso = false;
+    el("risposta").focus({ preventScroll: true });
+  }
+  griglia.addEventListener("touchend", riprovaFocus);
+  griglia.addEventListener("click", riprovaFocus);
   griglia.addEventListener("pointermove", function (e) {
     if (!trascinando || !inizio) return;
     var x = cellaDa(e);
@@ -177,17 +197,20 @@ function avviaCrucipuzzle(agente, contenitore) {
     if (!mosso || !inizio) return;
     var x = cellaDa(e), a = inizio;
     inizio = null;
-    if (x && prova(a, x)) { pulisci(); aggiorna(); }
+    if (x && prova(a, x)) { pulisci(); aggiorna(); riprovaFocus(); }
     else if (x) { pulisci(); errore(a, x); }
     else pulisci();
   });
 
   el("verifica").addEventListener("click", function () {
-    var libere = R * C - Object.keys(aggiorna()).length;
-    var v = parseInt(el("risposta").value, 10);
+    var coperte = aggiorna(), frase = "";
+    for (var r = 0; r < R; r++) for (var c = 0; c < C; c++)
+      if (!coperte[r + "," + c]) frase += dati.griglia[r][c];
+    var v = el("risposta").value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toUpperCase().replace(/[^A-Z]/g, "");
     var esito = el("esito");
-    if (v === libere) { esito.className = "messaggio-finale ok"; esito.textContent = "CODICE CORRETTO: " + libere; }
-    else { esito.className = "messaggio-finale no"; esito.textContent = "NON TORNA. RICONTATE!"; }
+    if (v && v === frase.toUpperCase()) { esito.className = "messaggio-finale ok"; esito.textContent = "FRASE CORRETTA. ORA MEMORIZZATELA!"; }
+    else { esito.className = "messaggio-finale no"; esito.textContent = "NON TORNA. RILEGGETE LE LETTERE ROSSE!"; }
   });
 
   el("ricomincia").addEventListener("click", function () {

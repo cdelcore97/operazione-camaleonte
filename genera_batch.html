@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Generatore utenze in massa · Operazione Camaleonte</title>
+<link rel="stylesheet" href="stile.css">
+<style>
+  .modulo textarea {
+    display: block; width: 100%; min-height: 9rem; font-family: var(--mono); font-size: 0.95rem;
+    color: var(--verde); background: #000; border: 1px solid var(--verde-scuro);
+    padding: 0.7rem 0.8rem; margin-bottom: 1.4rem; line-height: 1.5; resize: vertical;
+  }
+  .modulo textarea:focus { outline: none; border-color: var(--verde); }
+  .modulo input[type="file"] { color: var(--grigio); font-family: var(--mono); font-size: 0.85rem; margin-bottom: 0.8rem; max-width: 100%; }
+  .modulo { max-width: 640px; }
+  .nota { font-size: 0.8rem; color: var(--grigio); line-height: 1.6; margin-bottom: 1.2rem; letter-spacing: 0.03em; }
+  .nota code { color: var(--verde); }
+  .risultato { min-height: 7rem; max-height: 22rem; overflow: auto; font-size: 0.75rem; word-break: break-all; white-space: pre-wrap; }
+  .elenco { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-bottom: 1rem; }
+  .elenco th, .elenco td { border-bottom: 1px solid var(--verde-scuro); padding: 0.35rem 0.4rem; text-align: left; }
+  .elenco th { color: var(--grigio); font-weight: normal; letter-spacing: 0.1em; }
+  .elenco td.att { color: #ffcc33; }
+  .errori { color: var(--rosso); font-size: 0.85rem; line-height: 1.6; margin-top: 0.6rem; }
+  .avvisi { color: #ffcc33; font-size: 0.8rem; line-height: 1.6; margin-top: 0.6rem; }
+  .bottoni { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  .bottoni .bottone { flex: 1 1 12rem; }
+</style>
+</head>
+<body>
+  <main class="contenitore">
+    <div class="barra">
+      <span class="live">Strumento riservato</span>
+      <span>Solo per il Quartier Generale</span>
+    </div>
+    <h1 class="piccolo">Generatore utenze in massa</h1>
+    <p class="sottotitolo">Da un CSV crea tutti i blocchi cifrati da incollare in utenti.js.</p>
+
+    <form class="modulo riquadro" id="modulo" autocomplete="off">
+      <label for="file">File CSV</label>
+      <input type="file" id="file" accept=".csv,.txt,text/csv,text/plain">
+      <p class="nota">Oppure incolla qui sotto il contenuto. Una riga per agente, nel formato
+        <code>nome;cognome;password;puzzle</code>. La riga di intestazione è facoltativa.
+        Il puzzle si scrive come nel generatore singolo (<code>semplici-1</code> … <code>difficili-12</code>) e si può lasciare vuoto.</p>
+      <textarea id="csv" spellcheck="false" placeholder="nome;cognome;password;puzzle&#10;Mario;Rossi;volpe42;semplici-3&#10;Maria;Rossi;gufo77;medi-5"></textarea>
+
+      <label for="nome">Nome da mostrare</label>
+      <input type="text" id="nome" value="{nome} {cognome}" required>
+      <p class="nota">Uguale per tutti. Al posto di <code>{nome}</code>, <code>{cognome}</code> e <code>{username}</code>
+        il generatore mette i dati di ciascun agente; <code>{iniziale}</code> è l'iniziale maiuscola del nome.</p>
+
+      <label for="messaggio">Messaggio personale</label>
+      <textarea id="messaggio" required>Salve, agente {iniziale}.
+Il tuo addestramento inizia ora! Completa il puzzle in fondo alla pagina e memorizza la frase della soluzione: ti servirà al nostro prossimo incontro!
+Buona fortuna.</textarea>
+      <p class="nota">Anche qui puoi usare <code>{nome}</code>, <code>{cognome}</code>, <code>{username}</code> e <code>{iniziale}</code> (l'iniziale maiuscola del nome, es. Mario → M). Per andare a capo basta premere Invio.</p>
+
+      <label for="immagine">Immagine (facoltativa, uguale per tutti)</label>
+      <input type="text" id="immagine" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="es. colomba.jpg">
+      <p class="nota">Il nome del file caricato nella cartella <strong>immagini</strong>. Lascia vuoto se non c'è.</p>
+
+      <button type="submit" class="bottone" id="vai">Genera tutti i blocchi</button>
+      <p class="esito" id="esito" role="status"></p>
+      <div class="errori" id="errori"></div>
+    </form>
+
+    <div class="modulo riquadro" style="margin-top: 2rem;">
+      <label>Agenti creati</label>
+      <p class="nota">Controlla gli username. Le password in giallo contengono maiuscole: sul sito vanno scritte esattamente così.</p>
+      <div id="tabella"><p class="nota">—</p></div>
+      <div class="avvisi" id="avvisi"></div>
+      <div class="bottoni">
+        <button type="button" class="bottone secondario" id="scaricaCsv" disabled>Scarica username;password</button>
+      </div>
+    </div>
+
+    <div class="modulo riquadro" style="margin-top: 2rem;">
+      <label>Blocchi da incollare in utenti.js</label>
+      <p class="nota">Copia tutto e incollalo in utenti.js, subito prima della riga <strong>];</strong></p>
+      <div class="risultato" id="risultato">—</div>
+      <div class="bottoni">
+        <button type="button" class="bottone secondario" id="copia">Copia</button>
+        <button type="button" class="bottone secondario" id="scarica" disabled>Scarica come file .txt</button>
+      </div>
+    </div>
+
+    <a class="link-indietro" href="genera.html">&lt; Generatore singolo</a>
+  </main>
+<script src="crucipuzzle-dati.js"></script>
+<script src="cripto.js"></script>
+<script src="utenti.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var esito = $("esito"), risultato = $("risultato");
+  var ultimoElenco = [];
+
+  if (!CRIPTO.disponibile()) {
+    esito.className = "esito no";
+    esito.textContent = "Apri questa pagina da un indirizzo https://";
+  }
+
+  // --- lettura del file ---
+  $("file").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { $("csv").value = String(r.result).replace(/^﻿/, ""); };
+    r.readAsText(f, "UTF-8");
+  });
+
+  // --- utilità ---
+  function senzaAccenti(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function pulisciParte(s) { return senzaAccenti(s).toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function campo(s) {
+    s = (s || "").trim();
+    if (s.length >= 2 && s[0] === '"' && s[s.length - 1] === '"') s = s.slice(1, -1).replace(/""/g, '"').trim();
+    return s;
+  }
+  function codicePuzzle(s) {
+    s = senzaAccenti(s).toLowerCase().trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-");
+    s = s.replace(/^semplice-/, "semplici-").replace(/^medio-/, "medi-").replace(/^difficile-/, "difficili-");
+    return s;
+  }
+  function riempi(modello, a) {
+    var iniziale = Array.from(a.nome.trim())[0].toUpperCase();
+    return modello.replace(/\{iniziale\}/g, iniziale).replace(/\{nome\}/g, a.nome).replace(/\{cognome\}/g, a.cognome).replace(/\{username\}/g, a.username);
+  }
+  function testoJs(s) { return JSON.stringify(s); }
+  function scarica(nomeFile, testo) {
+    var b = new Blob([testo], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = nomeFile;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  // impronte degli agenti già presenti in utenti.js, per non creare doppioni
+  async function impronteEsistenti() {
+    var s = {};
+    if (typeof UTENTI !== "undefined") UTENTI.forEach(function (u) { s[u.id] = true; });
+    return s;
+  }
+  async function impronta(username) {
+    var h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("operazione-camaleonte:" + username.trim().toLowerCase()));
+    return Array.from(new Uint8Array(h)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+
+  // --- lettura e controllo del CSV ---
+  function leggiCsv(testo) {
+    var righe = testo.replace(/^﻿/, "").split(/\r\n|\n|\r/);
+    var agenti = [], errori = [];
+    righe.forEach(function (riga, i) {
+      var n = i + 1;
+      if (!riga.trim()) return;
+      var p = riga.split(";").map(campo);
+      if (agenti.length === 0 && errori.length === 0 && /^nome$/i.test(p[0]) && /^cognome$/i.test(p[1] || "")) return; // intestazione
+      if (p.length < 3) { errori.push("Riga " + n + ": servono almeno nome;cognome;password (separati da punto e virgola)."); return; }
+      if (p.length > 4 && p.slice(4).some(function (x) { return x; })) { errori.push("Riga " + n + ": troppi campi. Forse c'è un punto e virgola nella password?"); return; }
+      var a = { riga: n, nome: p[0], cognome: p[1], password: p[2], puzzle: codicePuzzle(p[3] || "") };
+      if (!a.nome) errori.push("Riga " + n + ": manca il nome.");
+      if (!a.cognome) errori.push("Riga " + n + ": manca il cognome.");
+      if (!a.password) errori.push("Riga " + n + ": manca la password.");
+      if (a.nome && !pulisciParte(a.nome)) errori.push("Riga " + n + ": il nome non ha lettere utilizzabili.");
+      if (a.cognome && !pulisciParte(a.cognome)) errori.push("Riga " + n + ": il cognome non ha lettere utilizzabili.");
+      if (a.puzzle && (typeof CRUCIPUZZLE === "undefined" || !CRUCIPUZZLE[a.puzzle]))
+        errori.push("Riga " + n + ": il puzzle \"" + p[3] + "\" non esiste (usa per esempio semplici-1, medi-7, difficili-12).");
+      agenti.push(a);
+    });
+    if (!agenti.length && !errori.length) errori.push("Il CSV è vuoto.");
+    return { agenti: agenti, errori: errori };
+  }
+
+  // --- username: iniziale del nome . cognome, con numero per gli omonimi ---
+  async function assegnaUsername(agenti) {
+    var esistenti = await impronteEsistenti();
+    var usati = {}, avvisi = [];
+    for (var i = 0; i < agenti.length; i++) {
+      var a = agenti[i];
+      var base = pulisciParte(a.nome)[0] + "." + pulisciParte(a.cognome);
+      var u = base, k = 1;
+      while (usati[u] || esistenti[await impronta(u)]) {
+        if (!usati[u] && avvisi.indexOf(u) < 0) avvisi.push(u);
+        k++; u = base + k;
+      }
+      usati[u] = true;
+      a.username = u;
+    }
+    return avvisi.map(function (u) { return u + " esiste già in utenti.js: i nuovi omonimi partono dal numero successivo."; });
+  }
+
+  // --- generazione ---
+  $("modulo").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    $("errori").innerHTML = ""; $("avvisi").textContent = "";
+    if (!CRIPTO.disponibile()) return;
+    var letto = leggiCsv($("csv").value);
+    if (letto.errori.length) {
+      esito.className = "esito no";
+      esito.textContent = "CSV DA CORREGGERE";
+      $("errori").innerHTML = letto.errori.map(function (t) { return "· " + t.replace(/</g, "&lt;"); }).join("<br>");
+      return;
+    }
+    var agenti = letto.agenti;
+    var modelloNome = $("nome").value.trim(), modelloMsg = $("messaggio").value, immagine = $("immagine").value.trim();
+    if (!modelloNome || !modelloMsg.trim()) { esito.className = "esito no"; esito.textContent = "MANCANO NOME DA MOSTRARE O MESSAGGIO"; return; }
+
+    $("vai").disabled = true;
+    esito.className = "esito";
+    esito.textContent = "CONTROLLO DEGLI USERNAME...";
+    var avvisi = await assegnaUsername(agenti);
+
+    var blocchi = [];
+    for (var i = 0; i < agenti.length; i++) {
+      var a = agenti[i];
+      esito.textContent = "CIFRATURA " + (i + 1) + " / " + agenti.length + "...";
+      var nome = riempi(modelloNome, a), msg = riempi(modelloMsg, a);
+      var voce = await CRIPTO.cifra(a.username, a.password, nome, msg, immagine, a.puzzle);
+      var promemoria = nome.replace(/[\r\n]/g, " ") + " – " + a.username +
+        (immagine ? " (immagine: " + immagine + ")" : "") + (a.puzzle ? " (crucipuzzle: " + a.puzzle + ")" : "");
+      blocchi.push(
+        "  // " + promemoria + "\n" +
+        "  {\n" +
+        "    id: " + testoJs(voce.id) + ",\n" +
+        "    sale: " + testoJs(voce.sale) + ",\n" +
+        "    iv: " + testoJs(voce.iv) + ",\n" +
+        "    dati: " + testoJs(voce.dati) + "\n" +
+        "  },\n");
+    }
+    risultato.textContent = blocchi.join("\n");
+
+    // tabella di controllo
+    var h = '<table class="elenco"><tr><th>NOME</th><th>USERNAME</th><th>PASSWORD</th><th>PUZZLE</th></tr>';
+    agenti.forEach(function (a) {
+      var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+      h += "<tr><td>" + esc(a.nome + " " + a.cognome) + "</td><td>" + esc(a.username) + "</td><td" +
+        (/[A-Z]/.test(a.password) ? ' class="att"' : "") + ">" + esc(a.password) + "</td><td>" + esc(a.puzzle || "—") + "</td></tr>";
+    });
+    $("tabella").innerHTML = h + "</table>";
+    $("avvisi").innerHTML = avvisi.map(function (t) { return "· " + t; }).join("<br>");
+    ultimoElenco = agenti;
+    $("scarica").disabled = false; $("scaricaCsv").disabled = false;
+    $("vai").disabled = false;
+    esito.className = "esito ok";
+    esito.textContent = agenti.length + (agenti.length === 1 ? " BLOCCO PRONTO" : " BLOCCHI PRONTI");
+  });
+
+  // --- copia e download ---
+  $("copia").addEventListener("click", async function () {
+    var testo = risultato.textContent;
+    if (!testo || testo === "—") return;
+    var b = this;
+    try { await navigator.clipboard.writeText(testo); b.textContent = "Copiato!"; }
+    catch (err) {
+      var r = document.createRange(); r.selectNodeContents(risultato);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      b.textContent = "Selezionato: copialo a mano";
+    }
+    setTimeout(function () { b.textContent = "Copia"; }, 2500);
+  });
+  $("scarica").addEventListener("click", function () {
+    if (risultato.textContent && risultato.textContent !== "—") scarica("blocchi_utenti.txt", risultato.textContent);
+  });
+  $("scaricaCsv").addEventListener("click", function () {
+    if (!ultimoElenco.length) return;
+    scarica("credenziali.csv", "username;password\n" + ultimoElenco.map(function (a) { return a.username + ";" + a.password; }).join("\n") + "\n");
+  });
+</script>
+</body>
+</html>
